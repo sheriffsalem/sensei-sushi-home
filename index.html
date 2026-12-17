@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sensei Sushi — Order takeaway or book a table</title>
-<meta name="description" content="Sensei Sushi: order takeaway or book a table in a minute. Build your order from the menu, send it on WhatsApp, and we confirm. Prices in Egyptian pounds (LE).">
+<title>Sensei Sushi &mdash; order takeaway or book a table</title>
+<meta name="description" content="Sensei Sushi: the full menu with prices, takeaway orders and table requests, all on WhatsApp. Prices in Egyptian pounds (LE).">
 <meta name="theme-color" content="#0b0b0c">
-<meta property="og:title" content="Sensei Sushi — Order takeaway or book a table">
-<meta property="og:description" content="Takeaway or a table, in a minute. Noodles, rolls, nigiri, combos and sashimi. Have you had sushi today?">
+<meta property="og:title" content="Sensei Sushi &mdash; order takeaway or book a table">
+<meta property="og:description" content="Sensei Sushi: the full menu with prices, takeaway orders and table requests, all on WhatsApp. Prices in Egyptian pounds (LE).">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
@@ -291,22 +291,27 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 body.has-cart{padding-bottom:86px}
 .more{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
 
+
+/* ---------- multi-page additions ---------- */
+.hero.slim{min-height:clamp(250px,44vh,380px)}
+.hero.slim h1{font-size:clamp(3.2rem,13vw,6.6rem)}
+.mlist .pick{border-top:1px solid rgba(255,255,255,.06);padding:.45rem 0}
+.mlist .pick:first-child{border-top:0}
+.pick .qn{color:#8c8a86}
+.pick.on .qn{color:var(--red)}
+.pick.on .pname{color:#fff}
+.cats a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
+.page-cta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 </style>
 </head>
-<body>
-
+<body id="top">
 <header class="chrome">
   <div class="bar">
-    <img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450">
+    <a href="index.html" aria-label="Sensei Sushi home"><img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450"></a>
     <span class="tag">Have you had sushi today?</span>
   </div>
-  <nav class="cats" aria-label="Page sections">
-    <a href="#menu">Menu</a>
-    <a href="#order">Your order</a>
-    <a href="#book">Book a table</a>
-  </nav>
+<nav class="cats" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="order.html">Order takeaway</a><a href="book.html">Book a table</a></nav>
 </header>
-
 <section class="hero">
   <img src="assets/hero.jpg" alt="A bowl of noodles with shrimp at Sensei Sushi" width="820" height="1093" fetchpriority="high">
   <div class="hero-in">
@@ -314,8 +319,8 @@ body.has-cart{padding-bottom:86px}
     <h1>Order<br>or Book</h1>
     <p class="ask">Takeaway in a minute, or a table for tonight.</p>
     <div class="hero-cta big">
-      <a class="cue cue-alt" href="#menu"><span>&#43;</span> Order takeaway</a>
-      <a class="cue" href="#book"><span>&#9993;</span> Book a table</a>
+      <a class="cue cue-alt" href="order.html"><span>&#43;</span> Order takeaway</a>
+      <a class="cue" href="book.html"><span>&#9993;</span> Book a table</a>
     </div>
   </div>
 </section>
@@ -324,56 +329,121 @@ body.has-cart{padding-bottom:86px}
 
   <section class="sec" id="menu">
     <div class="sec-head"><span class="script">The</span><h2>Menu</h2></div>
-    <p class="lede">Tap Add on what you want. The total follows you down the page, and you send the order on WhatsApp at the end. Prices in Egyptian pounds.</p>
-    <div class="mgrid" id="mgrid"></div>
-  </section>
-
-  <section class="sec" id="order">
-    <div class="sec-head"><span class="script">Your</span><h2>Order</h2></div>
-    <p class="lede">Check what you picked, add your details, then send the order on WhatsApp. We reply there to confirm the order and the total. <a href="#menu">Back to the menu</a>.</p>
-    <div class="book">
-      <form id="orderform" novalidate>
-        <div class="review" id="review"></div>
-        <p class="review-empty" id="reviewEmpty">Nothing picked yet. <a href="#menu">Go to the menu</a> and tap Add on what you want.</p>
-
-        <div class="grid" style="margin-top:1.2rem">
-          <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
-          <label class="full">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></label>
-          <label class="full">Address<textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, floor, area" required></textarea></label>
-          <label class="full">Note (optional)<textarea name="note" placeholder="Anything we should know"></textarea></label>
-        </div>
-
-        <div class="order-foot">
-          <p class="sum"><span id="osum">No items yet</span><b><span id="ototal">0</span><i>LE</i></b></p>
-          <button class="send" type="submit" id="osend" disabled>Send order on WhatsApp</button>
-        </div>
-        <p class="hint">This opens WhatsApp with your order already written, so you only press send. Nothing is charged on this site. No WhatsApp on this device? Call us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
-        <p class="sent" id="orderHint">WhatsApp should be opening. If nothing happened, message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
-      </form>
+    <p class="lede">Everything we make, with the price of every item. Prices in Egyptian pounds.</p>
+    <div class="mgrid">
+<article class="mcard">
+<img src="assets/noodles.jpg" alt="Noodles with shrimp and sesame" loading="lazy" decoding="async">
+<div class="mbody"><h3>Noodles</h3>
+<div class="mlist">
+<div class="item"><span class="iname">Classic Shrimp</span><span class="iprice">260 <i>LE</i></span></div>
+<div class="item"><span class="iname">Classic Beef</span><span class="iprice">240 <i>LE</i></span></div>
+<div class="item"><span class="iname">Sweet & Sour Shrimp</span><span class="iprice">270 <i>LE</i></span></div>
+<div class="item"><span class="iname">Creamy Sesame Noodles</span><span class="iprice">240 <i>LE</i></span></div>
+<div class="item"><span class="iname">Beef Ramen</span><span class="iprice">250 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard sq">
+<img src="assets/fried.jpg" alt="Fried sushi rolls with spicy mayo" loading="lazy" decoding="async">
+<div class="mbody"><h3>Fried Rolls</h3>
+<p class="mnote">5 pcs, or 10 pcs</p>
+<div class="mlist">
+<div class="item"><span class="iname">Spicy Lemon &middot; 5 pcs</span><span class="iprice">150 <i>LE</i></span></div>
+<div class="item"><span class="iname">Spicy Lemon &middot; 10 pcs</span><span class="iprice">280 <i>LE</i></span></div>
+<div class="item"><span class="iname">New Hot Roll &middot; 5 pcs</span><span class="iprice">175 <i>LE</i></span></div>
+<div class="item"><span class="iname">New Hot Roll &middot; 10 pcs</span><span class="iprice">330 <i>LE</i></span></div>
+<div class="item"><span class="iname">Crispy Shrimp &middot; 5 pcs</span><span class="iprice">125 <i>LE</i></span></div>
+<div class="item"><span class="iname">Crispy Shrimp &middot; 10 pcs</span><span class="iprice">230 <i>LE</i></span></div>
+<div class="item"><span class="iname">Golden Lemon &middot; 5 pcs</span><span class="iprice">175 <i>LE</i></span></div>
+<div class="item"><span class="iname">Creamy Lava &middot; 5 pcs</span><span class="iprice">175 <i>LE</i></span></div>
+<div class="item"><span class="iname">Dragon Roll &middot; 5 pcs</span><span class="iprice">125 <i>LE</i></span></div>
+<div class="item"><span class="iname">Volcano &middot; 5 pcs</span><span class="iprice">200 <i>LE</i></span></div>
+<div class="item"><span class="iname">Hot Dynamite &middot; 5 pcs</span><span class="iprice">200 <i>LE</i></span></div>
+<div class="item"><span class="iname">Crispy Crab &middot; 5 pcs</span><span class="iprice">175 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard">
+<img src="assets/maki.jpg" alt="Maki rolls with salmon and avocado" loading="lazy" decoding="async">
+<div class="mbody"><h3>Maki Rolls</h3>
+<p class="mnote">5 pcs</p>
+<div class="mlist">
+<div class="item"><span class="iname">California &middot; 5 pcs</span><span class="iprice">125 <i>LE</i></span></div>
+<div class="item"><span class="iname">Crab Masago &middot; 5 pcs</span><span class="iprice">150 <i>LE</i></span></div>
+<div class="item"><span class="iname">New Philadelphia &middot; 5 pcs</span><span class="iprice">150 <i>LE</i></span></div>
+<div class="item"><span class="iname">Pinky G Roll &middot; 5 pcs</span><span class="iprice">200 <i>LE</i></span></div>
+<div class="item"><span class="iname">Shrimp Paste &middot; 5 pcs</span><span class="iprice">175 <i>LE</i></span></div>
+<div class="item"><span class="iname">Alaska Roll &middot; 5 pcs</span><span class="iprice">125 <i>LE</i></span></div>
+<div class="item"><span class="iname">Smoked Salmon Roll &middot; 5 pcs</span><span class="iprice">150 <i>LE</i></span></div>
+<div class="item"><span class="iname">Merry Roll &middot; 5 pcs</span><span class="iprice">200 <i>LE</i></span></div>
+<div class="item"><span class="iname">Philadelphia &middot; 5 pcs</span><span class="iprice">225 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard">
+<img src="assets/hoso.jpg" alt="Hosomaki rolls on a black plate" loading="lazy" decoding="async">
+<div class="mbody"><h3>Hosomaki</h3>
+<p class="mnote">5 pcs</p>
+<div class="mlist">
+<div class="item"><span class="iname">Crab Maki &middot; 5 pcs</span><span class="iprice">120 <i>LE</i></span></div>
+<div class="item"><span class="iname">Shrimp Maki &middot; 5 pcs</span><span class="iprice">135 <i>LE</i></span></div>
+<div class="item"><span class="iname">Futomaki Roll &middot; 5 pcs</span><span class="iprice">150 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard">
+<div class="mbody"><h3>Hand Rolls</h3>
+<div class="mlist">
+<div class="item"><span class="iname">Crab</span><span class="iprice">75 <i>LE</i></span></div>
+<div class="item"><span class="iname">Shrimp</span><span class="iprice">100 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard">
+<img src="assets/nigiri.jpg" alt="Nigiri with salmon, crab and caviar" loading="lazy" decoding="async">
+<div class="mbody"><h3>Nigiri</h3>
+<div class="mlist">
+<div class="item"><span class="iname">Salmon Nigiri</span><span class="iprice">40 <i>LE</i></span></div>
+<div class="item"><span class="iname">Salmon Mayo Nigiri</span><span class="iprice">40 <i>LE</i></span></div>
+<div class="item"><span class="iname">Crab Nigiri</span><span class="iprice">30 <i>LE</i></span></div>
+<div class="item"><span class="iname">Red Caviar Nigiri</span><span class="iprice">35 <i>LE</i></span></div>
+<div class="item"><span class="iname">Shrimp Nigiri</span><span class="iprice">35 <i>LE</i></span></div>
+<div class="item"><span class="iname">Shrimp Tempura Nigiri</span><span class="iprice">35 <i>LE</i></span></div>
+<div class="item"><span class="iname">Crab Tempura Nigiri</span><span class="iprice">30 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard">
+<div class="mbody"><h3>Combos</h3>
+<p class="mnote">Rolls, plus nigiri on top</p>
+<div class="mlist">
+<div class="item"><span class="iname">Combo &middot; 15 pcs</span><span class="iprice">440 <i>LE</i></span></div>
+<div class="item"><span class="iname">Combo &middot; 25 pcs</span><span class="iprice">750 <i>LE</i></span></div>
+<div class="item"><span class="iname">Combo &middot; 45 pcs</span><span class="iprice">1,350 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard">
+<img src="assets/sashimi.jpg" alt="Salmon sashimi with daikon and wasabi" loading="lazy" decoding="async">
+<div class="mbody"><h3>Sashimi</h3>
+<p class="mnote">Special item</p>
+<div class="mlist">
+<div class="item"><span class="iname">Salmon Sashimi</span><span class="iprice">180 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard">
+<img src="assets/sides.jpg" alt="Shrimp tempura with sauces and pickled ginger" loading="lazy" decoding="async">
+<div class="mbody"><h3>Sides</h3>
+<p class="mnote">Sauces 30 LE each</p>
+<div class="mlist">
+<div class="item"><span class="iname">Crab Salad</span><span class="iprice">100 <i>LE</i></span></div>
+<div class="item"><span class="iname">Shrimp Salad</span><span class="iprice">100 <i>LE</i></span></div>
+<div class="item"><span class="iname">Shrimp Tempura &middot; 6 pcs</span><span class="iprice">100 <i>LE</i></span></div>
+<div class="item"><span class="iname">Ginger</span><span class="iprice">25 <i>LE</i></span></div>
+<div class="item"><span class="iname">Wasabi</span><span class="iprice">25 <i>LE</i></span></div>
+<div class="item"><span class="iname">Masago</span><span class="iprice">50 <i>LE</i></span></div>
+<div class="item"><span class="iname">Sauce &middot; Hot Mayo</span><span class="iprice">30 <i>LE</i></span></div>
+<div class="item"><span class="iname">Sauce &middot; Teriyaki</span><span class="iprice">30 <i>LE</i></span></div>
+<div class="item"><span class="iname">Sauce &middot; Sweet Chilli</span><span class="iprice">30 <i>LE</i></span></div>
+<div class="item"><span class="iname">Sauce &middot; Soya</span><span class="iprice">30 <i>LE</i></span></div>
+<div class="item"><span class="iname">Sauce &middot; Sriracha</span><span class="iprice">30 <i>LE</i></span></div>
+</div></div></article>
+<article class="mcard">
+<div class="mbody"><h3>Drinks</h3>
+<div class="mlist">
+<div class="item"><span class="iname">Water</span><span class="iprice">15 <i>LE</i></span></div>
+<div class="item"><span class="iname">V Cola</span><span class="iprice">25 <i>LE</i></span></div>
+<div class="item"><span class="iname">Blue Tea</span><span class="iprice">80 <i>LE</i></span></div>
+</div></div></article>
     </div>
-  </section>
-
-  <section class="sec" id="book">
-    <div class="sec-head"><span class="script">Book</span><h2>A Table</h2></div>
-    <p class="lede">Send your details and we will reply on WhatsApp to confirm. The table is not booked until we confirm it.</p>
-    <div class="book">
-      <form id="bookform" novalidate>
-        <div class="grid">
-          <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
-          <label>Party size
-            <select name="party">
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-              <option>6</option><option>7</option><option>8</option><option>9+</option>
-            </select>
-          </label>
-          <label>Date<input name="date" type="date" required></label>
-          <label class="full">Time<input name="time" type="time" required></label>
-          <label class="full">Note (optional)<textarea name="note" placeholder="Anything we should know"></textarea></label>
-        </div>
-        <button class="send" type="submit">Request a table on WhatsApp</button>
-        <p class="hint">This opens WhatsApp with your details already written, so you only press send. No WhatsApp on this device? Message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
-        <p class="sent" id="bookHint">WhatsApp should be opening. If nothing happened, message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
-      </form>
+    <div class="page-cta">
+      <a class="cue cue-alt" href="order.html"><span>&#43;</span> Start a takeaway order</a>
+      <a class="cue" href="book.html"><span>&#9993;</span> Book a table</a>
     </div>
   </section>
 
@@ -383,13 +453,6 @@ body.has-cart{padding-bottom:86px}
   </section>
 
 </main>
-
-<div class="cartbar" id="cartbar">
-  <div class="cartbar-in">
-    <p class="cartbar-sum"><b id="cbtotal">0</b><i>LE</i><span id="cbcount">0 items</span></p>
-    <a class="cartbar-btn" href="#order">Review order</a>
-  </div>
-</div>
 
 <footer>
   <div class="foot">
@@ -403,304 +466,13 @@ body.has-cart{padding-bottom:86px}
 
 <script>
 (function(){
-  var NUM = '201094996401';
-
-  function fmt(n){ return n.toLocaleString('en-US'); }
-
-  var MENU = [
-    {cat:'Noodles', img:'assets/noodles.jpg', alt:'Noodles with shrimp and sesame', items:[
-      ['Classic Shrimp',260],['Classic Beef',240],['Sweet & Sour Shrimp',270],
-      ['Creamy Sesame Noodles',240],['Beef Ramen',250]
-    ]},
-    {cat:'Fried Rolls', img:'assets/fried.jpg', alt:'Fried sushi rolls with spicy mayo', sq:true, note:'5 pcs, or 10 pcs', items:[
-      ['Spicy Lemon \u00b7 5 pcs',150],['Spicy Lemon \u00b7 10 pcs',280],
-      ['New Hot Roll \u00b7 5 pcs',175],['New Hot Roll \u00b7 10 pcs',330],
-      ['Crispy Shrimp \u00b7 5 pcs',125],['Crispy Shrimp \u00b7 10 pcs',230],
-      ['Golden Lemon \u00b7 5 pcs',175],['Creamy Lava \u00b7 5 pcs',175],
-      ['Dragon Roll \u00b7 5 pcs',125],['Volcano \u00b7 5 pcs',200],
-      ['Hot Dynamite \u00b7 5 pcs',200],['Crispy Crab \u00b7 5 pcs',175]
-    ]},
-    {cat:'Maki Rolls', img:'assets/maki.jpg', alt:'Maki rolls with salmon and avocado', note:'5 pcs', items:[
-      ['California \u00b7 5 pcs',125],['Crab Masago \u00b7 5 pcs',150],['New Philadelphia \u00b7 5 pcs',150],
-      ['Pinky G Roll \u00b7 5 pcs',200],['Shrimp Paste \u00b7 5 pcs',175],['Alaska Roll \u00b7 5 pcs',125],
-      ['Smoked Salmon Roll \u00b7 5 pcs',150],['Merry Roll \u00b7 5 pcs',200],['Philadelphia \u00b7 5 pcs',225]
-    ]},
-    {cat:'Hosomaki', img:'assets/hoso.jpg', alt:'Hosomaki rolls on a black plate', note:'5 pcs', items:[
-      ['Crab Maki \u00b7 5 pcs',120],['Shrimp Maki \u00b7 5 pcs',135],['Futomaki Roll \u00b7 5 pcs',150]
-    ]},
-    {cat:'Hand Rolls', items:[
-      ['Crab',75],['Shrimp',100]
-    ]},
-    {cat:'Nigiri', img:'assets/nigiri.jpg', alt:'Nigiri with salmon, crab and caviar', items:[
-      ['Salmon Nigiri',40],['Salmon Mayo Nigiri',40],['Crab Nigiri',30],['Red Caviar Nigiri',35],
-      ['Shrimp Nigiri',35],['Shrimp Tempura Nigiri',35],['Crab Tempura Nigiri',30]
-    ]},
-    {cat:'Combos', note:'Rolls, plus nigiri on top', items:[
-      ['Combo \u00b7 15 pcs',440],['Combo \u00b7 25 pcs',750],['Combo \u00b7 45 pcs',1350]
-    ]},
-    {cat:'Sashimi', img:'assets/sashimi.jpg', alt:'Salmon sashimi with daikon and wasabi', note:'Special item', items:[
-      ['Salmon Sashimi',180]
-    ]},
-    {cat:'Sides', img:'assets/sides.jpg', alt:'Shrimp tempura with sauces and pickled ginger', note:'Sauces 30 LE each', items:[
-      ['Crab Salad',100],['Shrimp Salad',100],['Shrimp Tempura \u00b7 6 pcs',100],
-      ['Ginger',25],['Wasabi',25],['Masago',50],
-      ['Sauce \u00b7 Hot Mayo',30],['Sauce \u00b7 Teriyaki',30],['Sauce \u00b7 Sweet Chilli',30],
-      ['Sauce \u00b7 Soya',30],['Sauce \u00b7 Sriracha',30]
-    ]},
-    {cat:'Drinks', items:[
-      ['Water',15],['V Cola',25],['Blue Tea',80]
-    ]}
-  ];
-
-  // ---- one flat item list, shared by the menu cards and the cart ----
-  var ITEMS = [], MAP = {}, n = 0;
-  MENU.forEach(function(g){
-    g.items.forEach(function(it){
-      var rec = {id:'i'+n, name:it[0], price:it[1], qty:0, cat:g.cat};
-      n++; ITEMS.push(rec); MAP[rec.id] = rec;
-    });
-  });
-
-  var menuRefs = {}, reviewRefs = [], reviewById = {}, reviewGroups = [];
-  var cartCount = 0, orderInView = false;
-
-  // ---- menu cards with Add controls ----
-  var grid = document.getElementById('mgrid');
-  var k = 0;
-  MENU.forEach(function(g){
-    var card = document.createElement('article');
-    card.className = 'mcard' + (g.sq ? ' sq' : '');
-
-    var html = '';
-    if (g.img){
-      html += '<img src="' + g.img + '" alt="' + g.alt + '" loading="lazy" decoding="async">';
-    }
-    html += '<div class="mbody"><h3></h3>';
-    if (g.note){ html += '<p class="mnote"></p>'; }
-    html += '<div class="mlist"></div></div>';
-    card.innerHTML = html;
-
-    card.querySelector('h3').textContent = g.cat;
-    if (g.note){ card.querySelector('.mnote').textContent = g.note; }
-
-    var list = card.querySelector('.mlist');
-    g.items.forEach(function(){
-      var rec = ITEMS[k]; k++;
-      var row = document.createElement('div');
-      row.className = 'item';
-      row.setAttribute('data-id', rec.id);
-      row.innerHTML = '<span class="iname"></span>'
-        + '<span class="iprice">' + fmt(rec.price) + ' <i>LE</i></span>'
-        + '<span class="addwrap">'
-        +   '<button type="button" class="add" data-id="' + rec.id + '">Add</button>'
-        +   '<span class="step">'
-        +     '<button type="button" class="q" data-id="' + rec.id + '" data-d="-1" aria-label="One less">&#8722;</button>'
-        +     '<b class="qn">0</b>'
-        +     '<button type="button" class="q" data-id="' + rec.id + '" data-d="1" aria-label="One more">+</button>'
-        +   '</span>'
-        + '</span>';
-      row.querySelector('.iname').textContent = rec.name;
-      list.appendChild(row);
-      menuRefs[rec.id] = {row:row, qn:row.querySelector('.qn')};
-    });
-
-    grid.appendChild(card);
-  });
-
-  // ---- cart review inside the order section ----
-  var review = document.getElementById('review');
-  var cur = null, wrap = null;
-  ITEMS.forEach(function(rec){
-    if (rec.cat !== cur){
-      wrap = document.createElement('div');
-      wrap.className = 'rgrp';
-      var h = document.createElement('p');
-      h.className = 'rgrp-h';
-      h.textContent = rec.cat;
-      wrap.appendChild(h);
-      review.appendChild(wrap);
-      reviewGroups.push(wrap);
-      cur = rec.cat;
-    }
-    var row = document.createElement('div');
-    row.className = 'pick';
-    row.setAttribute('data-id', rec.id);
-    row.innerHTML = '<span class="pname"></span>'
-      + '<span class="pprice">' + fmt(rec.price) + ' <i>LE</i></span>'
-      + '<span class="qty">'
-      +   '<button type="button" class="q" data-id="' + rec.id + '" data-d="-1" aria-label="One less">&#8722;</button>'
-      +   '<b class="qn">0</b>'
-      +   '<button type="button" class="q" data-id="' + rec.id + '" data-d="1" aria-label="One more">+</button>'
-      + '</span>';
-    row.querySelector('.pname').textContent = rec.name;
-    wrap.appendChild(row);
-    var vref = {row:row, qn:row.querySelector('.qn')};
-    reviewRefs.push(vref);
-    reviewById[rec.id] = vref;
-  });
-
-  var cartbar = document.getElementById('cartbar');
-
-  function render(){
-    var count = 0, total = 0;
-    ITEMS.forEach(function(r){ if (r.qty > 0){ count += r.qty; total += r.qty * r.price; } });
-
-    ITEMS.forEach(function(r){
-      var on = r.qty > 0;
-      var m = menuRefs[r.id];
-      if (m){ m.row.classList.toggle('on', on); m.qn.textContent = r.qty; }
-      var v = reviewById[r.id];
-      if (v){ v.row.style.display = on ? '' : 'none'; v.qn.textContent = r.qty; }
-    });
-    reviewGroups.forEach(function(w){
-      var any = false;
-      for (var i = 0; i < w.children.length; i++){
-        var c = w.children[i];
-        if (c.className === 'pick' && c.style.display !== 'none'){ any = true; break; }
-      }
-      w.style.display = any ? '' : 'none';
-    });
-
-    var empty = document.getElementById('reviewEmpty');
-    if (empty) empty.style.display = count ? 'none' : '';
-
-    var txt = count ? (count + (count === 1 ? ' item' : ' items')) : 'No items yet';
-    document.getElementById('osum').textContent = txt;
-    document.getElementById('ototal').textContent = fmt(total);
-    document.getElementById('osend').disabled = count === 0;
-
-    document.getElementById('cbcount').textContent = txt;
-    document.getElementById('cbtotal').textContent = fmt(total);
-    document.body.classList.toggle('has-cart', count > 0);
-    if (!count || orderInView) cartbar.classList.remove('on');
-    else cartbar.classList.add('on');
-
-    cartCount = count;
-  }
-
-  function bump(id, d){
-    var rec = MAP[id];
-    if (!rec) return;
-    rec.qty = Math.max(0, Math.min(99, rec.qty + d));
-    render();
-  }
-
-  document.addEventListener('click', function(e){
-    var a = e.target.closest('.add');
-    if (a){ e.preventDefault(); bump(a.getAttribute('data-id'), 1); return; }
-    var q = e.target.closest('.q');
-    if (q){ e.preventDefault(); bump(q.getAttribute('data-id'), Number(q.getAttribute('data-d'))); return; }
-  });
-
-  render();
-
-  // hide the cart bar while the order section is on screen
-  var orderSec = document.getElementById('order');
-  if ('IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      orderInView = entries[0].isIntersecting;
-      if (!cartCount || orderInView) cartbar.classList.remove('on');
-      else cartbar.classList.add('on');
-    }, {rootMargin:'0px 0px -25% 0px', threshold:0}).observe(orderSec);
-  }
-
-  // section nav highlight
   var links = Array.prototype.slice.call(document.querySelectorAll('.cats a'));
-  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-  var nav   = document.querySelector('.cats');
-
-  function setActive(id){
-    links.forEach(function(a){
-      if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current','true'); }
-      else { a.removeAttribute('aria-current'); }
-    });
-    var act = nav.querySelector('[aria-current="true"]');
-    if (act){
-      var l = act.offsetLeft - (nav.clientWidth - act.offsetWidth)/2;
-      nav.scrollTo({left: Math.max(0,l), behavior:'smooth'});
-    }
-  }
-
-  if ('IntersectionObserver' in window){
-    var visible = {};
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
-      var best = null, bestV = 0;
-      Object.keys(visible).forEach(function(kk){ if (visible[kk] > bestV){ bestV = visible[kk]; best = kk; } });
-      if (best) setActive(best);
-    }, {rootMargin:'-96px 0px -55% 0px', threshold:[0,.15,.4,.75]});
-    secs.forEach(function(s){ if (s) io.observe(s); });
-  }
-
-  // takeaway order -> WhatsApp
-  var oform = document.getElementById('orderform');
-  if (oform){
-    oform.addEventListener('submit', function(e){
-      e.preventDefault();
-      var picked = ITEMS.filter(function(r){ return r.qty > 0; });
-      if (!picked.length) return;
-      if (!oform.reportValidity()) return;
-
-      var name  = oform.elements.name.value.trim();
-      var phone = oform.elements.phone.value.trim();
-      var addr  = oform.elements.address.value.replace(/\s*\n\s*/g, ', ').trim();
-      var note  = oform.elements.note.value.trim();
-      var total = 0;
-      var lines = picked.map(function(r){
-        var line = r.qty * r.price;
-        total += line;
-        return r.qty + 'x ' + r.name + ' - ' + fmt(line) + ' LE';
-      });
-
-      var msg = 'Takeaway order - Sensei Sushi\n'
-        + 'Name: ' + name + '\n'
-        + 'Phone: ' + phone + '\n'
-        + 'Address: ' + addr + '\n'
-        + 'Order:\n' + lines.join('\n') + '\n'
-        + 'Total: ' + fmt(total) + ' LE\n'
-        + (note ? ('Note: ' + note + '\n') : '')
-        + '\nSent from the website home page.';
-
-      document.getElementById('orderHint').classList.add('on');
-      window.location.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
-    });
-  }
-
-  // booking request -> WhatsApp
-  var form = document.getElementById('bookform');
-  if (form){
-    var dateEl = form.elements.date;
-    var now = new Date();
-    var iso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-    dateEl.min = iso;
-
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-
-      var name  = form.elements.name.value.trim();
-      var party = form.elements.party.value;
-      var date  = form.elements.date.value;
-      var time  = form.elements.time.value;
-      var note  = form.elements.note.value.trim();
-
-      var d = date.split('-');
-      var dateTxt = new Date(+d[0], +d[1]-1, +d[2]).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
-      var t = time.split(':');
-      var timeTxt = new Date(2000,0,1,+t[0],+t[1]).toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
-
-      var msg = 'Table request - Sensei Sushi\n'
-        + 'Name: ' + name + '\n'
-        + 'Party: ' + party + '\n'
-        + 'Date: ' + dateTxt + '\n'
-        + 'Time: ' + timeTxt + '\n'
-        + (note ? ('Note: ' + note + '\n') : '')
-        + '\nSent from the website home page.';
-
-      document.getElementById('bookHint').classList.add('on');
-      window.location.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
-    });
-  }
+  var here = location.pathname.split('/').pop() || 'index.html';
+  links.forEach(function(a){
+    var href = a.getAttribute('href');
+    if (href === here) a.setAttribute('aria-current','page');
+    else if (!(here === 'index.html' && href === './')) a.removeAttribute('aria-current');
+  });
 })();
 </script>
 </body>
