@@ -220,8 +220,7 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 .pick.on .pname{color:#fff}
 .pick.on .qn{color:var(--red)}
 
-.order-foot{position:sticky;bottom:0;margin-top:.9rem;padding:.7rem 0 .15rem;background:var(--ink-2);
-  border-top:1px solid var(--line);box-shadow:0 -14px 22px rgba(0,0,0,.4)}
+.order-foot{margin-top:1.1rem;padding:.9rem 0 .1rem;border-top:1px solid var(--line-2)}
 .sum{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;font-size:.72rem;font-weight:700;
   letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 .sum b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.45rem;line-height:1;color:var(--white);letter-spacing:.02em}
@@ -245,6 +244,53 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
   letter-spacing:.14em;text-transform:uppercase;color:var(--white);border:1px solid var(--line-2);border-radius:999px;padding:.45rem .9rem}
 .mini-full:hover{border-color:var(--red);color:#fff}
 
+/* ---------- menu cards + cart ---------- */
+.mgrid{display:grid;gap:.9rem;margin-top:.9rem}
+@media(min-width:680px){.mgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+.mcard{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.mcard>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 45%;background:var(--ink-3)}
+.mcard.sq>img{aspect-ratio:1/1;object-position:center}
+.mbody{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;flex:1 1 auto}
+.mcard h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.22rem;letter-spacing:.03em;line-height:1}
+.mnote{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-top:.32rem}
+.mlist{margin-top:.55rem;display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:.45rem;padding:.4rem 0;border-top:1px solid rgba(255,255,255,.06)}
+.item:first-child{border-top:0}
+.item .iname{flex:1 1 auto;font-size:.9rem;line-height:1.3;min-width:0}
+.item .iprice{font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#d9d6d1}
+.item .iprice i{font-style:normal;font-weight:600;font-size:.72em;color:var(--muted);margin-left:.12em}
+.addwrap{flex:0 0 auto;display:flex;align-items:center}
+.add{font-family:inherit;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+  background:rgba(229,35,27,.16);border:1px solid rgba(229,35,27,.45);border-radius:999px;padding:.36rem .66rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.add:hover{background:rgba(229,35,27,.34);border-color:var(--red)}
+.add:active{background:var(--red)}
+.step{display:none;align-items:center}
+.item.on .add{display:none}
+.item.on .step{display:flex}
+.item.on .iname{color:#fff}
+
+.rgrp{margin-bottom:.35rem}
+.rgrp-h{font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);
+  padding:.5rem 0 .3rem;border-bottom:1px solid var(--line-2)}
+.review-empty{font-size:.9rem;line-height:1.6;color:var(--muted);padding:.5rem 0}
+.review-empty a,.lede a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
+
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(130%);transition:transform .22s ease;
+  background:rgba(12,12,13,.97);border-top:1px solid var(--line-2);box-shadow:0 -16px 32px rgba(0,0,0,.55)}
+.cartbar.on{transform:none}
+.cartbar-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:.8rem;
+  padding:.6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom))}
+.cartbar-sum{flex:1 1 auto;display:flex;align-items:baseline;gap:.4rem;min-width:0}
+.cartbar-sum b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.5rem;line-height:1}
+.cartbar-sum i{font-style:normal;font-weight:700;font-size:.7rem;color:var(--muted)}
+.cartbar-sum span{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:.25rem;white-space:nowrap}
+.cartbar-btn{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--red);color:#fff;border-radius:11px;padding:.8rem 1.05rem}
+.cartbar-btn:hover{background:#c81e17}
+body.has-cart{padding-bottom:86px}
+.more{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+
 </style>
 </head>
 <body>
@@ -255,9 +301,9 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
     <span class="tag">Have you had sushi today?</span>
   </div>
   <nav class="cats" aria-label="Page sections">
-    <a href="#order">Order takeaway</a>
-    <a href="#book">Book a table</a>
     <a href="#menu">Menu</a>
+    <a href="#order">Your order</a>
+    <a href="#book">Book a table</a>
   </nav>
 </header>
 
@@ -268,7 +314,7 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
     <h1>Order<br>or Book</h1>
     <p class="ask">Takeaway in a minute, or a table for tonight.</p>
     <div class="hero-cta big">
-      <a class="cue cue-alt" href="#order"><span>&#43;</span> Order takeaway</a>
+      <a class="cue cue-alt" href="#menu"><span>&#43;</span> Order takeaway</a>
       <a class="cue" href="#book"><span>&#9993;</span> Book a table</a>
     </div>
   </div>
@@ -276,12 +322,19 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 
 <main>
 
+  <section class="sec" id="menu">
+    <div class="sec-head"><span class="script">The</span><h2>Menu</h2></div>
+    <p class="lede">Tap Add on what you want. The total follows you down the page, and you send the order on WhatsApp at the end. Prices in Egyptian pounds.</p>
+    <div class="mgrid" id="mgrid"></div>
+  </section>
+
   <section class="sec" id="order">
-    <div class="sec-head"><span class="script">Order</span><h2>Takeaway</h2></div>
-    <p class="lede">Pick your food, add your details, then send the order on WhatsApp. We reply there to confirm the order and the total.</p>
+    <div class="sec-head"><span class="script">Your</span><h2>Order</h2></div>
+    <p class="lede">Check what you picked, add your details, then send the order on WhatsApp. We reply there to confirm the order and the total. <a href="#menu">Back to the menu</a>.</p>
     <div class="book">
       <form id="orderform" novalidate>
-        <div class="picker" id="picker"></div>
+        <div class="review" id="review"></div>
+        <p class="review-empty" id="reviewEmpty">Nothing picked yet. <a href="#menu">Go to the menu</a> and tap Add on what you want.</p>
 
         <div class="grid" style="margin-top:1.2rem">
           <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
@@ -324,101 +377,19 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
     </div>
   </section>
 
-  <section class="sec" id="menu">
-    <div class="sec-head"><span class="script">The</span><h2>Menu</h2></div>
-    <p class="lede">The short version. Prices are in Egyptian pounds, and the full menu with photos has every roll, combo and side.</p>
-    <div class="mini">
-
-      <article class="mini-card">
-        <h3>Noodles</h3>
-        <ul>
-          <li><span>Classic Shrimp</span><span class="ld"></span><b>260 <i>LE</i></b></li>
-          <li><span>Classic Beef</span><span class="ld"></span><b>240 <i>LE</i></b></li>
-          <li><span>Beef Ramen</span><span class="ld"></span><b>250 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-      <article class="mini-card">
-        <h3>Fried Rolls</h3>
-        <p class="mnote">5 pcs, or 10 pcs</p>
-        <ul>
-          <li><span>Spicy Lemon</span><span class="ld"></span><b>150 <i>LE</i></b></li>
-          <li><span>New Hot Roll</span><span class="ld"></span><b>175 <i>LE</i></b></li>
-          <li><span>Volcano</span><span class="ld"></span><b>200 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-      <article class="mini-card">
-        <h3>Maki Rolls</h3>
-        <p class="mnote">5 pcs</p>
-        <ul>
-          <li><span>California</span><span class="ld"></span><b>125 <i>LE</i></b></li>
-          <li><span>New Philadelphia</span><span class="ld"></span><b>150 <i>LE</i></b></li>
-          <li><span>Philadelphia</span><span class="ld"></span><b>225 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-      <article class="mini-card">
-        <h3>Hosomaki</h3>
-        <p class="mnote">5 pcs</p>
-        <ul>
-          <li><span>Crab Maki</span><span class="ld"></span><b>120 <i>LE</i></b></li>
-          <li><span>Shrimp Maki</span><span class="ld"></span><b>135 <i>LE</i></b></li>
-          <li><span>Futomaki Roll</span><span class="ld"></span><b>150 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-      <article class="mini-card">
-        <h3>Hand Rolls</h3>
-        <ul>
-          <li><span>Crab</span><span class="ld"></span><b>75 <i>LE</i></b></li>
-          <li><span>Shrimp</span><span class="ld"></span><b>100 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-      <article class="mini-card">
-        <h3>Nigiri</h3>
-        <ul>
-          <li><span>Salmon</span><span class="ld"></span><b>40 <i>LE</i></b></li>
-          <li><span>Crab</span><span class="ld"></span><b>30 <i>LE</i></b></li>
-          <li><span>Shrimp Tempura</span><span class="ld"></span><b>35 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-      <article class="mini-card">
-        <h3>Combos</h3>
-        <p class="mnote">Rolls, plus nigiri on top</p>
-        <ul>
-          <li><span>Combo 15 pcs</span><span class="ld"></span><b>440 <i>LE</i></b></li>
-          <li><span>Combo 25 pcs</span><span class="ld"></span><b>750 <i>LE</i></b></li>
-          <li><span>Combo 45 pcs</span><span class="ld"></span><b>1,350 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-      <article class="mini-card">
-        <h3>Sashimi</h3>
-        <p class="mnote">Special item</p>
-        <ul>
-          <li><span>Salmon Sashimi</span><span class="ld"></span><b>180 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-      <article class="mini-card">
-        <h3>Sides &amp; Drinks</h3>
-        <ul>
-          <li><span>Crab Salad</span><span class="ld"></span><b>100 <i>LE</i></b></li>
-          <li><span>Shrimp Tempura (6 pcs)</span><span class="ld"></span><b>100 <i>LE</i></b></li>
-          <li><span>Water</span><span class="ld"></span><b>15 <i>LE</i></b></li>
-          <li><span>V Cola</span><span class="ld"></span><b>25 <i>LE</i></b></li>
-          <li><span>Sauces</span><span class="ld"></span><b>30 <i>LE</i></b></li>
-        </ul>
-      </article>
-
-    </div>
+  <section class="sec more">
+    <p class="lede">Want to see every roll and combo on its own page, with the photos at full size?</p>
     <a class="mini-full" href="https://sheriffsalem.github.io/sensei-sushi-menu/">Full menu with photos &#8594;</a>
   </section>
 
 </main>
+
+<div class="cartbar" id="cartbar">
+  <div class="cartbar-in">
+    <p class="cartbar-sum"><b id="cbtotal">0</b><i>LE</i><span id="cbcount">0 items</span></p>
+    <a class="cartbar-btn" href="#order">Review order</a>
+  </div>
+</div>
 
 <footer>
   <div class="foot">
@@ -437,11 +408,11 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
   function fmt(n){ return n.toLocaleString('en-US'); }
 
   var MENU = [
-    {g:'Noodles', items:[
+    {cat:'Noodles', img:'assets/noodles.jpg', alt:'Noodles with shrimp and sesame', items:[
       ['Classic Shrimp',260],['Classic Beef',240],['Sweet & Sour Shrimp',270],
       ['Creamy Sesame Noodles',240],['Beef Ramen',250]
     ]},
-    {g:'Fried Rolls', items:[
+    {cat:'Fried Rolls', img:'assets/fried.jpg', alt:'Fried sushi rolls with spicy mayo', sq:true, note:'5 pcs, or 10 pcs', items:[
       ['Spicy Lemon \u00b7 5 pcs',150],['Spicy Lemon \u00b7 10 pcs',280],
       ['New Hot Roll \u00b7 5 pcs',175],['New Hot Roll \u00b7 10 pcs',330],
       ['Crispy Shrimp \u00b7 5 pcs',125],['Crispy Shrimp \u00b7 10 pcs',230],
@@ -449,124 +420,188 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
       ['Dragon Roll \u00b7 5 pcs',125],['Volcano \u00b7 5 pcs',200],
       ['Hot Dynamite \u00b7 5 pcs',200],['Crispy Crab \u00b7 5 pcs',175]
     ]},
-    {g:'Maki Rolls', items:[
+    {cat:'Maki Rolls', img:'assets/maki.jpg', alt:'Maki rolls with salmon and avocado', note:'5 pcs', items:[
       ['California \u00b7 5 pcs',125],['Crab Masago \u00b7 5 pcs',150],['New Philadelphia \u00b7 5 pcs',150],
       ['Pinky G Roll \u00b7 5 pcs',200],['Shrimp Paste \u00b7 5 pcs',175],['Alaska Roll \u00b7 5 pcs',125],
       ['Smoked Salmon Roll \u00b7 5 pcs',150],['Merry Roll \u00b7 5 pcs',200],['Philadelphia \u00b7 5 pcs',225]
     ]},
-    {g:'Hosomaki', items:[
+    {cat:'Hosomaki', img:'assets/hoso.jpg', alt:'Hosomaki rolls on a black plate', note:'5 pcs', items:[
       ['Crab Maki \u00b7 5 pcs',120],['Shrimp Maki \u00b7 5 pcs',135],['Futomaki Roll \u00b7 5 pcs',150]
     ]},
-    {g:'Hand Rolls', items:[
+    {cat:'Hand Rolls', items:[
       ['Crab',75],['Shrimp',100]
     ]},
-    {g:'Nigiri', items:[
+    {cat:'Nigiri', img:'assets/nigiri.jpg', alt:'Nigiri with salmon, crab and caviar', items:[
       ['Salmon Nigiri',40],['Salmon Mayo Nigiri',40],['Crab Nigiri',30],['Red Caviar Nigiri',35],
       ['Shrimp Nigiri',35],['Shrimp Tempura Nigiri',35],['Crab Tempura Nigiri',30]
     ]},
-    {g:'Combos', items:[
+    {cat:'Combos', note:'Rolls, plus nigiri on top', items:[
       ['Combo \u00b7 15 pcs',440],['Combo \u00b7 25 pcs',750],['Combo \u00b7 45 pcs',1350]
     ]},
-    {g:'Sashimi', items:[
+    {cat:'Sashimi', img:'assets/sashimi.jpg', alt:'Salmon sashimi with daikon and wasabi', note:'Special item', items:[
       ['Salmon Sashimi',180]
     ]},
-    {g:'Appetizers', items:[
-      ['Crab Salad',100],['Shrimp Salad',100],['Shrimp Tempura \u00b7 6 pcs',100]
+    {cat:'Sides', img:'assets/sides.jpg', alt:'Shrimp tempura with sauces and pickled ginger', note:'Sauces 30 LE each', items:[
+      ['Crab Salad',100],['Shrimp Salad',100],['Shrimp Tempura \u00b7 6 pcs',100],
+      ['Ginger',25],['Wasabi',25],['Masago',50],
+      ['Sauce \u00b7 Hot Mayo',30],['Sauce \u00b7 Teriyaki',30],['Sauce \u00b7 Sweet Chilli',30],
+      ['Sauce \u00b7 Soya',30],['Sauce \u00b7 Sriracha',30]
     ]},
-    {g:'Drinks', items:[
+    {cat:'Drinks', items:[
       ['Water',15],['V Cola',25],['Blue Tea',80]
-    ]},
-    {g:'Extras', items:[
-      ['Ginger',25],['Wasabi',25],['Masago',50]
-    ]},
-    {g:'Sauces', items:[
-      ['Hot Mayo',30],['Teriyaki',30],['Sweet Chilli',30],['Soya',30],['Sriracha',30]
     ]}
   ];
 
-  var picker = document.getElementById('picker');
-  var rows = [];
-  var groups = [];
-
-  if (picker){
-    MENU.forEach(function(grp){
-      var d = document.createElement('details');
-      d.className = 'grp';
-
-      var s = document.createElement('summary');
-      var nm = document.createElement('span');
-      nm.className = 'gname';
-      nm.textContent = grp.g;
-      var gc = document.createElement('span');
-      gc.className = 'gcount';
-      gc.textContent = '0';
-      s.appendChild(nm);
-      s.appendChild(gc);
-      d.appendChild(s);
-
-      var body = document.createElement('div');
-      body.className = 'gbody';
-
-      grp.items.forEach(function(it){
-        var row = document.createElement('div');
-        row.className = 'pick';
-
-        var pn = document.createElement('span');
-        pn.className = 'pname';
-        pn.textContent = it[0];
-
-        var pp = document.createElement('span');
-        pp.className = 'pprice';
-        pp.innerHTML = fmt(it[1]) + ' <i>LE</i>';
-
-        var qw = document.createElement('span');
-        qw.className = 'qty';
-        qw.innerHTML = '<button type="button" class="q" data-d="-1" aria-label="One less">&#8722;</button>'
-          + '<b class="qn">0</b>'
-          + '<button type="button" class="q" data-d="1" aria-label="One more">+</button>';
-
-        row.appendChild(pn);
-        row.appendChild(pp);
-        row.appendChild(qw);
-
-        var rec = {name: it[0], price: it[1], qty: 0, el: row, qn: qw.querySelector('.qn')};
-
-        qw.addEventListener('click', function(e){
-          var b = e.target.closest('.q');
-          if (!b) return;
-          rec.qty = Math.max(0, Math.min(99, rec.qty + Number(b.getAttribute('data-d'))));
-          rec.qn.textContent = rec.qty;
-          row.classList.toggle('on', rec.qty > 0);
-          refresh();
-        });
-
-        rows.push(rec);
-        body.appendChild(row);
-      });
-
-      d.appendChild(body);
-      picker.appendChild(d);
-      groups.push({el: d, badge: gc, open: 0});
+  // ---- one flat item list, shared by the menu cards and the cart ----
+  var ITEMS = [], MAP = {}, n = 0;
+  MENU.forEach(function(g){
+    g.items.forEach(function(it){
+      var rec = {id:'i'+n, name:it[0], price:it[1], qty:0, cat:g.cat};
+      n++; ITEMS.push(rec); MAP[rec.id] = rec;
     });
+  });
+
+  var menuRefs = {}, reviewRefs = [], reviewById = {}, reviewGroups = [];
+  var cartCount = 0, orderInView = false;
+
+  // ---- menu cards with Add controls ----
+  var grid = document.getElementById('mgrid');
+  var k = 0;
+  MENU.forEach(function(g){
+    var card = document.createElement('article');
+    card.className = 'mcard' + (g.sq ? ' sq' : '');
+
+    var html = '';
+    if (g.img){
+      html += '<img src="' + g.img + '" alt="' + g.alt + '" loading="lazy" decoding="async">';
+    }
+    html += '<div class="mbody"><h3></h3>';
+    if (g.note){ html += '<p class="mnote"></p>'; }
+    html += '<div class="mlist"></div></div>';
+    card.innerHTML = html;
+
+    card.querySelector('h3').textContent = g.cat;
+    if (g.note){ card.querySelector('.mnote').textContent = g.note; }
+
+    var list = card.querySelector('.mlist');
+    g.items.forEach(function(){
+      var rec = ITEMS[k]; k++;
+      var row = document.createElement('div');
+      row.className = 'item';
+      row.setAttribute('data-id', rec.id);
+      row.innerHTML = '<span class="iname"></span>'
+        + '<span class="iprice">' + fmt(rec.price) + ' <i>LE</i></span>'
+        + '<span class="addwrap">'
+        +   '<button type="button" class="add" data-id="' + rec.id + '">Add</button>'
+        +   '<span class="step">'
+        +     '<button type="button" class="q" data-id="' + rec.id + '" data-d="-1" aria-label="One less">&#8722;</button>'
+        +     '<b class="qn">0</b>'
+        +     '<button type="button" class="q" data-id="' + rec.id + '" data-d="1" aria-label="One more">+</button>'
+        +   '</span>'
+        + '</span>';
+      row.querySelector('.iname').textContent = rec.name;
+      list.appendChild(row);
+      menuRefs[rec.id] = {row:row, qn:row.querySelector('.qn')};
+    });
+
+    grid.appendChild(card);
+  });
+
+  // ---- cart review inside the order section ----
+  var review = document.getElementById('review');
+  var cur = null, wrap = null;
+  ITEMS.forEach(function(rec){
+    if (rec.cat !== cur){
+      wrap = document.createElement('div');
+      wrap.className = 'rgrp';
+      var h = document.createElement('p');
+      h.className = 'rgrp-h';
+      h.textContent = rec.cat;
+      wrap.appendChild(h);
+      review.appendChild(wrap);
+      reviewGroups.push(wrap);
+      cur = rec.cat;
+    }
+    var row = document.createElement('div');
+    row.className = 'pick';
+    row.setAttribute('data-id', rec.id);
+    row.innerHTML = '<span class="pname"></span>'
+      + '<span class="pprice">' + fmt(rec.price) + ' <i>LE</i></span>'
+      + '<span class="qty">'
+      +   '<button type="button" class="q" data-id="' + rec.id + '" data-d="-1" aria-label="One less">&#8722;</button>'
+      +   '<b class="qn">0</b>'
+      +   '<button type="button" class="q" data-id="' + rec.id + '" data-d="1" aria-label="One more">+</button>'
+      + '</span>';
+    row.querySelector('.pname').textContent = rec.name;
+    wrap.appendChild(row);
+    var vref = {row:row, qn:row.querySelector('.qn')};
+    reviewRefs.push(vref);
+    reviewById[rec.id] = vref;
+  });
+
+  var cartbar = document.getElementById('cartbar');
+
+  function render(){
+    var count = 0, total = 0;
+    ITEMS.forEach(function(r){ if (r.qty > 0){ count += r.qty; total += r.qty * r.price; } });
+
+    ITEMS.forEach(function(r){
+      var on = r.qty > 0;
+      var m = menuRefs[r.id];
+      if (m){ m.row.classList.toggle('on', on); m.qn.textContent = r.qty; }
+      var v = reviewById[r.id];
+      if (v){ v.row.style.display = on ? '' : 'none'; v.qn.textContent = r.qty; }
+    });
+    reviewGroups.forEach(function(w){
+      var any = false;
+      for (var i = 0; i < w.children.length; i++){
+        var c = w.children[i];
+        if (c.className === 'pick' && c.style.display !== 'none'){ any = true; break; }
+      }
+      w.style.display = any ? '' : 'none';
+    });
+
+    var empty = document.getElementById('reviewEmpty');
+    if (empty) empty.style.display = count ? 'none' : '';
+
+    var txt = count ? (count + (count === 1 ? ' item' : ' items')) : 'No items yet';
+    document.getElementById('osum').textContent = txt;
+    document.getElementById('ototal').textContent = fmt(total);
+    document.getElementById('osend').disabled = count === 0;
+
+    document.getElementById('cbcount').textContent = txt;
+    document.getElementById('cbtotal').textContent = fmt(total);
+    document.body.classList.toggle('has-cart', count > 0);
+    if (!count || orderInView) cartbar.classList.remove('on');
+    else cartbar.classList.add('on');
+
+    cartCount = count;
   }
 
-  function refresh(){
-    var count = 0, total = 0;
-    rows.forEach(function(r){
-      if (r.qty > 0){ count += r.qty; total += r.qty * r.price; }
-    });
-    groups.forEach(function(g){
-      var n = 0;
-      rows.forEach(function(r){ if (r.qty > 0 && g.el.contains(r.el)) n += r.qty; });
-      g.badge.textContent = n ? (n + ' picked') : '0';
-      g.badge.classList.toggle('on', n > 0);
-    });
-    var sum = document.getElementById('osum');
-    var tot = document.getElementById('ototal');
-    var send = document.getElementById('osend');
-    if (sum) sum.textContent = count ? (count + (count === 1 ? ' item' : ' items')) : 'No items yet';
-    if (tot) tot.textContent = fmt(total);
-    if (send) send.disabled = count === 0;
+  function bump(id, d){
+    var rec = MAP[id];
+    if (!rec) return;
+    rec.qty = Math.max(0, Math.min(99, rec.qty + d));
+    render();
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('.add');
+    if (a){ e.preventDefault(); bump(a.getAttribute('data-id'), 1); return; }
+    var q = e.target.closest('.q');
+    if (q){ e.preventDefault(); bump(q.getAttribute('data-id'), Number(q.getAttribute('data-d'))); return; }
+  });
+
+  render();
+
+  // hide the cart bar while the order section is on screen
+  var orderSec = document.getElementById('order');
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      orderInView = entries[0].isIntersecting;
+      if (!cartCount || orderInView) cartbar.classList.remove('on');
+      else cartbar.classList.add('on');
+    }, {rootMargin:'0px 0px -25% 0px', threshold:0}).observe(orderSec);
   }
 
   // section nav highlight
@@ -579,9 +614,9 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
       if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current','true'); }
       else { a.removeAttribute('aria-current'); }
     });
-    var cur = nav.querySelector('[aria-current="true"]');
-    if (cur){
-      var l = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth)/2;
+    var act = nav.querySelector('[aria-current="true"]');
+    if (act){
+      var l = act.offsetLeft - (nav.clientWidth - act.offsetWidth)/2;
       nav.scrollTo({left: Math.max(0,l), behavior:'smooth'});
     }
   }
@@ -591,7 +626,7 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
       var best = null, bestV = 0;
-      Object.keys(visible).forEach(function(k){ if (visible[k] > bestV){ bestV = visible[k]; best = k; } });
+      Object.keys(visible).forEach(function(kk){ if (visible[kk] > bestV){ bestV = visible[kk]; best = kk; } });
       if (best) setActive(best);
     }, {rootMargin:'-96px 0px -55% 0px', threshold:[0,.15,.4,.75]});
     secs.forEach(function(s){ if (s) io.observe(s); });
@@ -602,7 +637,7 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
   if (oform){
     oform.addEventListener('submit', function(e){
       e.preventDefault();
-      var picked = rows.filter(function(r){ return r.qty > 0; });
+      var picked = ITEMS.filter(function(r){ return r.qty > 0; });
       if (!picked.length) return;
       if (!oform.reportValidity()) return;
 
