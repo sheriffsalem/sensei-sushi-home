@@ -6,10 +6,24 @@
 <title>Sensei Sushi &mdash; order takeaway or book a table</title>
 <meta name="description" content="Sensei Sushi: the full menu with prices, takeaway orders and table requests, all on WhatsApp. Prices in Egyptian pounds (LE).">
 <meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://sheriffsalem.github.io/sensei-sushi-home/">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<meta property="og:site_name" content="Sensei Sushi">
+<meta property="og:url" content="https://sheriffsalem.github.io/sensei-sushi-home/">
 <meta property="og:title" content="Sensei Sushi &mdash; order takeaway or book a table">
 <meta property="og:description" content="Sensei Sushi: the full menu with prices, takeaway orders and table requests, all on WhatsApp. Prices in Egyptian pounds (LE).">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/logo.png">
+<meta property="og:image" content="https://sheriffsalem.github.io/sensei-sushi-home/assets/ig-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="300">
+<meta property="og:image:height" content="300">
+<meta property="og:image:alt" content="Sensei Sushi logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sensei Sushi &mdash; order takeaway or book a table">
+<meta name="twitter:description" content="Sensei Sushi: the full menu with prices, takeaway orders and table requests, all on WhatsApp. Prices in Egyptian pounds (LE).">
+<meta name="twitter:image" content="https://sheriffsalem.github.io/sensei-sushi-home/assets/ig-logo.png">
+<meta name="twitter:image:alt" content="Sensei Sushi logo">
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 <style>
 @font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/anton.woff2) format("woff2")}
@@ -22,10 +36,10 @@
   --ink-3:#191a1d;
   --line:rgba(255,255,255,.13);
   --line-2:rgba(255,255,255,.26);
-  --white:#f7f5f1;
+  --white:#f6f2ea;
   --muted:#a8a6a2;
-  --red:#e5231b;
-  --red-2:#b81a14;
+  --red:#da0f10;
+  --red-2:#a80b0c;
   --pad:clamp(1rem,4vw,2.5rem);
   --max:1080px;
 }
@@ -123,7 +137,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .combo ul{display:flex;flex-direction:column;gap:.18rem}
 .combo li{font-size:.9rem;color:#e6e2dc;display:flex;gap:.5rem;align-items:baseline}
 .combo li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);flex:0 0 auto;transform:translateY(-1px)}
-.combo .plus{margin-top:.9rem;font-size:.8rem;font-weight:600;color:var(--white);background:rgba(229,35,27,.16);border:1px solid rgba(229,35,27,.4);border-radius:10px;padding:.45rem .6rem;text-align:center}
+.combo .plus{margin-top:.9rem;font-size:.8rem;font-weight:600;color:var(--white);background:rgba(218,15,16,.16);border:1px solid rgba(218,15,16,.4);border-radius:10px;padding:.45rem .6rem;text-align:center}
 .combo .price{margin-top:1rem;display:flex;align-items:baseline;gap:.4rem;justify-content:center;padding-top:.9rem;border-top:1px solid var(--line)}
 .combo .price em{font-style:normal;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .combo .price b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2.05rem;line-height:1}
@@ -152,7 +166,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .sub h3{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);
   padding-bottom:.5rem;border-bottom:1px solid var(--line-2);margin-bottom:.35rem}
 .sauces{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
-.sauces span{font-size:.82rem;font-weight:600;padding:.4rem .8rem;border-radius:999px;background:rgba(229,35,27,.14);border:1px solid rgba(229,35,27,.38)}
+.sauces span{font-size:.82rem;font-weight:600;padding:.4rem .8rem;border-radius:999px;background:rgba(218,15,16,.14);border:1px solid rgba(218,15,16,.38)}
 .sauces-note{font-size:.85rem;color:var(--muted);margin-top:.7rem}
 .sauces-note b{color:var(--white);font-weight:700}
 
@@ -167,9 +181,9 @@ main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .book input,.book select,.book textarea{font:inherit;font-size:1rem;line-height:1.3;color:var(--white);background:#0e0e10;border:1px solid var(--line-2);border-radius:10px;padding:.68rem .72rem;width:100%;min-width:0}
 .book select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8c8a86 50%),linear-gradient(135deg,#8c8a86 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:2.1rem}
 .book textarea{min-height:74px;resize:vertical}
-.book input:focus,.book select:focus,.book textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(229,35,27,.18)}
+.book input:focus,.book select:focus,.book textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(218,15,16,.18)}
 .book .send{margin-top:1rem;width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:700;font-size:1rem;color:#fff;background:var(--red);border:0;border-radius:12px;padding:.95rem 1rem;cursor:pointer;transition:background .15s}
-.book .send:hover{background:#c81e17}
+.book .send:hover{background:#a80b0c}
 .book .hint{margin-top:.85rem;font-size:.8rem;line-height:1.6;color:var(--muted)}
 .book .hint a,.book .sent a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
 .book .sent{display:none;margin-top:.7rem;font-size:.84rem;line-height:1.6;color:var(--white)}
@@ -262,8 +276,8 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 .item .iprice i{font-style:normal;font-weight:600;font-size:.72em;color:var(--muted);margin-left:.12em}
 .addwrap{flex:0 0 auto;display:flex;align-items:center}
 .add{font-family:inherit;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;
-  background:rgba(229,35,27,.16);border:1px solid rgba(229,35,27,.45);border-radius:999px;padding:.36rem .66rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.add:hover{background:rgba(229,35,27,.34);border-color:var(--red)}
+  background:rgba(218,15,16,.16);border:1px solid rgba(218,15,16,.45);border-radius:999px;padding:.36rem .66rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.add:hover{background:rgba(218,15,16,.34);border-color:var(--red)}
 .add:active{background:var(--red)}
 .step{display:none;align-items:center}
 .item.on .add{display:none}
@@ -287,7 +301,7 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 .cartbar-sum span{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:.25rem;white-space:nowrap}
 .cartbar-btn{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
   background:var(--red);color:#fff;border-radius:11px;padding:.8rem 1.05rem}
-.cartbar-btn:hover{background:#c81e17}
+.cartbar-btn:hover{background:#a80b0c}
 body.has-cart{padding-bottom:86px}
 .more{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
 
@@ -309,7 +323,7 @@ body.has-cart{padding-bottom:86px}
 .page-cta .cue:hover{border-color:var(--red)}
 .page-cta .cue.cue-alt{background:var(--red);border-color:var(--red);color:#fff}
 .page-cta .cue.cue-alt span{color:#fff}
-.page-cta .cue.cue-alt:hover{background:#c81e17;border-color:#c81e17}
+.page-cta .cue.cue-alt:hover{background:#a80b0c;border-color:#a80b0c}
 .page-cta .mini-full{margin-top:0}
 .bar a{display:flex;align-items:center;text-decoration:none}
 </style>
