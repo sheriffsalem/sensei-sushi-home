@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sensei Sushi — Menu</title>
-<meta name="description" content="Sensei Sushi menu: noodles, fried rolls, maki, hosomaki, hand rolls, nigiri, combos, sashimi, sides and drinks. Prices in Egyptian pounds (LE).">
+<title>Sensei Sushi — Order takeaway or book a table</title>
+<meta name="description" content="Sensei Sushi: order takeaway or book a table in a minute. Build your order from the menu, send it on WhatsApp, and we confirm. Prices in Egyptian pounds (LE).">
 <meta name="theme-color" content="#0b0b0c">
-<meta property="og:title" content="Sensei Sushi — Menu">
-<meta property="og:description" content="Noodles, rolls, nigiri, combos and sashimi. Have you had sushi today?">
+<meta property="og:title" content="Sensei Sushi — Order takeaway or book a table">
+<meta property="og:description" content="Takeaway or a table, in a minute. Noodles, rolls, nigiri, combos and sashimi. Have you had sushi today?">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
@@ -48,7 +48,7 @@ ul{list-style:none;padding:0}
 .bar img{height:34px;width:auto}
 .bar .tag{font-family:Caveat,cursive;font-size:1rem;color:var(--muted);letter-spacing:.01em}
 @media(max-width:420px){.bar .tag{display:none}}
-.cats{display:flex;gap:.4rem;overflow-x:auto;padding:.1rem var(--pad) .6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.cats{display:flex;gap:.4rem;overflow-x:auto;padding:.1rem var(--pad) .6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;max-width:var(--max);margin:0 auto}
 .cats::-webkit-scrollbar{display:none}
 .cats a{
   flex:0 0 auto;scroll-snap-align:center;text-decoration:none;
@@ -168,8 +168,8 @@ main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .book select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8c8a86 50%),linear-gradient(135deg,#8c8a86 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:2.1rem}
 .book textarea{min-height:74px;resize:vertical}
 .book input:focus,.book select:focus,.book textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(229,35,27,.18)}
-.book button{margin-top:1rem;width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:700;font-size:1rem;color:#fff;background:var(--red);border:0;border-radius:12px;padding:.95rem 1rem;cursor:pointer;transition:background .15s}
-.book button:hover{background:#c81e17}
+.book .send{margin-top:1rem;width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:700;font-size:1rem;color:#fff;background:var(--red);border:0;border-radius:12px;padding:.95rem 1rem;cursor:pointer;transition:background .15s}
+.book .send:hover{background:#c81e17}
 .book .hint{margin-top:.85rem;font-size:.8rem;line-height:1.6;color:var(--muted)}
 .book .hint a,.book .sent a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
 .book .sent{display:none;margin-top:.7rem;font-size:.84rem;line-height:1.6;color:var(--white)}
@@ -189,6 +189,62 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 .top:hover{color:var(--white);border-color:var(--line-2)}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- home additions ---------- */
+.hero-cta.big .cue{padding:.82rem 1.1rem;font-size:.8rem;letter-spacing:.12em}
+@media(min-width:760px){.cats{justify-content:center}}
+@media(max-width:420px){.cats a{padding:.42rem .6rem;font-size:.74rem}}
+.hero-cta.big{gap:.5rem;margin-top:1.15rem}
+
+.picker{margin-top:.5rem}
+.grp{border-top:1px solid var(--line)}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.8rem .1rem}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary .gname{flex:1 1 auto;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;
+  letter-spacing:.03em;font-size:1.02rem;line-height:1}
+.grp>summary .gcount{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:.22rem .5rem;white-space:nowrap}
+.grp>summary .gcount.on{color:#fff;background:var(--red);border-color:var(--red)}
+.grp>summary::after{content:"+";font-family:Anton,Impact,sans-serif;color:var(--red);font-size:1.15rem;line-height:1;width:1rem;text-align:center}
+.grp[open]>summary::after{content:"\2212"}
+.grp .gbody{padding-bottom:.4rem}
+.pick{display:flex;align-items:center;gap:.55rem;padding:.42rem .1rem}
+.pick .pname{flex:1 1 auto;font-size:.93rem;line-height:1.3;min-width:0}
+.pick .pprice{font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#d9d6d1}
+.pick .pprice i{font-style:normal;font-weight:600;font-size:.74em;color:var(--muted);margin-left:.15em}
+.qty{display:flex;align-items:center;flex:0 0 auto}
+.q{width:32px;height:32px;padding:0;border-radius:9px;border:1px solid var(--line-2);background:#0e0e10;color:var(--white);
+  font-family:inherit;font-size:1.05rem;line-height:1;display:grid;place-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.q:hover{border-color:var(--red)}
+.q:active{background:var(--red);border-color:var(--red)}
+.qn{min-width:1.55rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;font-size:.92rem}
+.pick.on .pname{color:#fff}
+.pick.on .qn{color:var(--red)}
+
+.order-foot{position:sticky;bottom:0;margin-top:.9rem;padding:.7rem 0 .15rem;background:var(--ink-2);
+  border-top:1px solid var(--line);box-shadow:0 -14px 22px rgba(0,0,0,.4)}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;font-size:.72rem;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.sum b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.45rem;line-height:1;color:var(--white);letter-spacing:.02em}
+.sum b i{font-style:normal;font-weight:700;font-size:.62em;color:var(--muted);margin-left:.18em}
+.book .send:disabled{background:#3a3a3d;color:#9c9a96;cursor:not-allowed}
+.formnote{margin-top:.7rem;font-size:.82rem;line-height:1.6;color:var(--muted)}
+.formnote b{color:var(--white);font-weight:700}
+
+.mini{display:grid;gap:.8rem;margin-top:.7rem}
+@media(min-width:600px){.mini{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.mini{grid-template-columns:repeat(3,1fr)}}
+.mini-card{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:14px;padding:.95rem 1rem 1rem}
+.mini-card h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.2rem;letter-spacing:.03em;line-height:1}
+.mini-card .mnote{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-top:.3rem}
+.mini-card ul{display:flex;flex-direction:column;gap:.34rem;margin-top:.6rem}
+.mini-card li{display:flex;align-items:baseline;gap:.4rem;font-size:.9rem}
+.mini-card li .ld{flex:1 1 auto;border-bottom:1px dotted rgba(255,255,255,.2);transform:translateY(-.22em);min-width:.8rem}
+.mini-card li b{font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
+.mini-card li b i{font-style:normal;font-weight:600;font-size:.72em;color:var(--muted);margin-left:.1em}
+.mini-full{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;text-decoration:none;font-size:.7rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--white);border:1px solid var(--line-2);border-radius:999px;padding:.45rem .9rem}
+.mini-full:hover{border-color:var(--red);color:#fff}
+
 </style>
 </head>
 <body>
@@ -198,17 +254,10 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
     <img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450">
     <span class="tag">Have you had sushi today?</span>
   </div>
-  <nav class="cats" aria-label="Menu categories">
-    <a href="#noodles">Noodles</a>
-    <a href="#fried-rolls">Fried Rolls</a>
-    <a href="#maki-rolls">Maki Rolls</a>
-    <a href="#hosomaki">Hosomaki</a>
-    <a href="#hand-rolls">Hand Rolls</a>
-    <a href="#nigiri">Nigiri</a>
-    <a href="#combos">Combos</a>
-    <a href="#sashimi">Sashimi</a>
-    <a href="#sides">Sides &amp; Drinks</a>
+  <nav class="cats" aria-label="Page sections">
+    <a href="#order">Order takeaway</a>
     <a href="#book">Book a table</a>
+    <a href="#menu">Menu</a>
   </nav>
 </header>
 
@@ -216,214 +265,38 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
   <img src="assets/hero.jpg" alt="A bowl of noodles with shrimp at Sensei Sushi" width="820" height="1093" fetchpriority="high">
   <div class="hero-in">
     <span class="script">Sensei Sushi</span>
-    <h1>Menu</h1>
-    <p class="ask">Have you had sushi today?</p>
-    <div class="hero-cta">
-      <a class="cue cue-alt" href="#book"><span>&#9993;</span> Book a table</a>
-      <a class="cue" href="#noodles"><span>&#8595;</span> See the menu</a>
+    <h1>Order<br>or Book</h1>
+    <p class="ask">Takeaway in a minute, or a table for tonight.</p>
+    <div class="hero-cta big">
+      <a class="cue cue-alt" href="#order"><span>&#43;</span> Order takeaway</a>
+      <a class="cue" href="#book"><span>&#9993;</span> Book a table</a>
     </div>
   </div>
 </section>
 
 <main>
 
-  <section class="sec" id="noodles">
-    <div class="sec-head"><span class="script">Sensei</span><h2>Noodles</h2></div>
-    <img class="sec-img" src="assets/noodles.jpg" alt="Noodles with shrimp and sesame" width="620" height="830" loading="lazy" decoding="async">
-    <ul class="items">
-      <li class="row"><span class="nm">Classic Shrimp</span><span class="ld"></span><span class="pr">260 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Classic Beef</span><span class="ld"></span><span class="pr">240 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Sweet &amp; Sour Shrimp</span><span class="ld"></span><span class="pr">270 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Creamy Sesame Noodles</span><span class="ld"></span><span class="pr">240 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Beef Ramen</span><span class="ld"></span><span class="pr">250 <i>LE</i></span></li>
-    </ul>
-  </section>
+  <section class="sec" id="order">
+    <div class="sec-head"><span class="script">Order</span><h2>Takeaway</h2></div>
+    <p class="lede">Pick your food, add your details, then send the order on WhatsApp. We reply there to confirm the order and the total.</p>
+    <div class="book">
+      <form id="orderform" novalidate>
+        <div class="picker" id="picker"></div>
 
-  <section class="sec" id="fried-rolls">
-    <div class="sec-head"><span class="script">Fried</span><h2>Rolls</h2></div>
-    <img class="sec-img square" src="assets/fried.jpg" alt="Fried sushi rolls with spicy mayo" width="700" height="700" loading="lazy" decoding="async">
-    <div class="cols"><span class="nm">Roll</span><span class="p1">5 pcs</span><span class="p2">10 pcs</span></div>
-    <ul class="items">
-      <li class="row"><span class="nm">Spicy Lemon</span><span class="ld"></span><span class="pr p1">150 <i>LE</i></span><span class="pr p2">280 <i>LE</i></span></li>
-      <li class="row"><span class="nm">New Hot Roll</span><span class="ld"></span><span class="pr p1">175 <i>LE</i></span><span class="pr p2">330 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Crispy Shrimp</span><span class="ld"></span><span class="pr p1">125 <i>LE</i></span><span class="pr p2">230 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Golden Lemon</span><span class="ld"></span><span class="pr p1">175 <i>LE</i></span><span class="pr p2 dash">&mdash;</span></li>
-      <li class="row"><span class="nm">Creamy Lava</span><span class="ld"></span><span class="pr p1">175 <i>LE</i></span><span class="pr p2 dash">&mdash;</span></li>
-      <li class="row"><span class="nm">Dragon Roll</span><span class="ld"></span><span class="pr p1">125 <i>LE</i></span><span class="pr p2 dash">&mdash;</span></li>
-      <li class="row"><span class="nm">Volcano</span><span class="ld"></span><span class="pr p1">200 <i>LE</i></span><span class="pr p2 dash">&mdash;</span></li>
-      <li class="row"><span class="nm">Hot Dynamite</span><span class="ld"></span><span class="pr p1">200 <i>LE</i></span><span class="pr p2 dash">&mdash;</span></li>
-      <li class="row"><span class="nm">Crispy Crab</span><span class="ld"></span><span class="pr p1">175 <i>LE</i></span><span class="pr p2 dash">&mdash;</span></li>
-    </ul>
-  </section>
+        <div class="grid" style="margin-top:1.2rem">
+          <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+          <label class="full">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></label>
+          <label class="full">Address<textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, floor, area" required></textarea></label>
+          <label class="full">Note (optional)<textarea name="note" placeholder="Anything we should know"></textarea></label>
+        </div>
 
-  <section class="sec" id="maki-rolls">
-    <div class="sec-head"><span class="script">Maki</span><h2>Rolls</h2></div>
-    <img class="sec-img" src="assets/maki.jpg" alt="Maki rolls with salmon, avocado and sesame" width="620" height="924" loading="lazy" decoding="async">
-    <div class="cols"><span class="nm">Roll</span><span class="p1">5 pcs</span></div>
-    <ul class="items">
-      <li class="row"><span class="nm">California</span><span class="ld"></span><span class="pr p1">125 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Crab Masago</span><span class="ld"></span><span class="pr p1">150 <i>LE</i></span></li>
-      <li class="row"><span class="nm">New Philadelphia</span><span class="ld"></span><span class="pr p1">150 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Pinky G Roll</span><span class="ld"></span><span class="pr p1">200 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Shrimp Paste</span><span class="ld"></span><span class="pr p1">175 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Alaska Roll</span><span class="ld"></span><span class="pr p1">125 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Smoked Salmon Roll</span><span class="ld"></span><span class="pr p1">150 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Merry Roll</span><span class="ld"></span><span class="pr p1">200 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Philadelphia</span><span class="ld"></span><span class="pr p1">225 <i>LE</i></span></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="hosomaki">
-    <div class="sec-head"><span class="script">Hoso</span><h2>Maki</h2></div>
-    <img class="sec-img" src="assets/hoso.jpg" alt="Hosomaki rolls on a black plate" width="620" height="830" loading="lazy" decoding="async">
-    <div class="cols"><span class="nm">Roll</span><span class="p1">5 pcs</span></div>
-    <ul class="items">
-      <li class="row"><span class="nm">Crab Maki</span><span class="ld"></span><span class="pr p1">120 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Shrimp Maki</span><span class="ld"></span><span class="pr p1">135 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Futomaki Roll</span><span class="ld"></span><span class="pr p1">150 <i>LE</i></span></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="hand-rolls">
-    <div class="sec-head"><span class="script">Hand</span><h2>Roll</h2></div>
-    <ul class="items">
-      <li class="row"><span class="nm">Crab</span><span class="ld"></span><span class="pr">75 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Shrimp</span><span class="ld"></span><span class="pr">100 <i>LE</i></span></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="nigiri">
-    <div class="sec-head"><span class="script">Sushi</span><h2>Nigiri</h2></div>
-    <img class="sec-img" src="assets/nigiri.jpg" alt="Nigiri with salmon, crab and caviar" width="620" height="830" loading="lazy" decoding="async">
-    <ul class="items">
-      <li class="row"><span class="nm">Salmon Nigiri</span><span class="ld"></span><span class="pr">40 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Salmon Mayo Nigiri</span><span class="ld"></span><span class="pr">40 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Crab Nigiri</span><span class="ld"></span><span class="pr">30 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Red Caviar Nigiri</span><span class="ld"></span><span class="pr">35 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Shrimp Nigiri</span><span class="ld"></span><span class="pr">35 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Shrimp Tempura Nigiri</span><span class="ld"></span><span class="pr">35 <i>LE</i></span></li>
-      <li class="row"><span class="nm">Crab Tempura Nigiri</span><span class="ld"></span><span class="pr">30 <i>LE</i></span></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="combos">
-    <div class="sec-head"><span class="script">Sushi</span><h2>Combos</h2></div>
-    <p class="lede">Three sizes, built to share. Each one adds nigiri on top of the rolls.</p>
-    <div class="combos">
-
-      <article class="combo">
-        <div class="size"><b>15</b><span>pcs</span></div>
-        <p class="lbl">Includes</p>
-        <ul>
-          <li>Crispy Shrimp</li>
-          <li>Dragon Roll</li>
-          <li>Crab Maki</li>
-          <li>Shrimp Maki</li>
-          <li>California</li>
-          <li>Alaska</li>
-        </ul>
-        <p class="plus">+ 2 Crab Nigiri</p>
-        <p class="price"><em>Only</em><b>440</b><i>LE</i></p>
-      </article>
-
-      <article class="combo">
-        <div class="size"><b>25</b><span>pcs</span></div>
-        <p class="lbl">Includes</p>
-        <ul>
-          <li>Crispy Shrimp</li>
-          <li>Dragon Roll</li>
-          <li>Crab Maki</li>
-          <li>Shrimp Maki</li>
-          <li>California</li>
-          <li>Alaska</li>
-          <li>Crab Masago</li>
-          <li>New Philadelphia</li>
-          <li>Smoked Salmon Roll</li>
-          <li>Spicy Lemon</li>
-          <li>Futomaki Roll</li>
-        </ul>
-        <p class="plus">+ 2 Shrimp Nigiri + 1 Crab Nigiri</p>
-        <p class="price"><em>Only</em><b>750</b><i>LE</i></p>
-      </article>
-
-      <article class="combo">
-        <div class="size"><b>45</b><span>pcs</span></div>
-        <p class="lbl">Includes</p>
-        <ul>
-          <li>Crispy Shrimp</li>
-          <li>Dragon Roll</li>
-          <li>Crab Maki</li>
-          <li>Shrimp Maki</li>
-          <li>California</li>
-          <li>Alaska</li>
-          <li>Crab Masago</li>
-          <li>New Philadelphia</li>
-          <li>Smoked Salmon Roll</li>
-          <li>Spicy Lemon</li>
-          <li>Futomaki Roll</li>
-          <li>Shrimp Paste</li>
-          <li>New Hot Roll</li>
-          <li>Golden Lemon</li>
-          <li>Creamy Lava</li>
-          <li>Crispy Crab</li>
-        </ul>
-        <p class="plus">+ 2 Salmon Nigiri + 2 Shrimp Nigiri + 1 Crab Nigiri</p>
-        <p class="price"><em>Only</em><b>1350</b><i>LE</i></p>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="sec" id="sashimi">
-    <div class="sec-head"><span class="script">Sensei</span><h2>Sashimi</h2></div>
-    <div class="feature">
-      <span class="badge">Special<br>item</span>
-      <div>
-        <span class="script">Sake</span>
-        <h2>Sashimi</h2>
-        <p class="price"><em>Only</em><b>180</b><i>LE</i></p>
-      </div>
-      <img src="assets/sashimi.jpg" alt="Salmon sashimi with daikon and wasabi" width="700" height="937" loading="lazy" decoding="async">
-    </div>
-  </section>
-
-  <section class="sec" id="sides">
-    <div class="sec-head"><span class="script">Sides</span><h2>&amp; Drinks</h2></div>
-    <img class="sec-img" src="assets/sides.jpg" alt="Shrimp tempura with sauces and pickled ginger" width="620" height="924" loading="lazy" decoding="async">
-
-    <div class="sub">
-      <h3>Appetizers</h3>
-      <ul class="items">
-        <li class="row"><span class="nm">Crab Salad</span><span class="ld"></span><span class="pr">100 <i>LE</i></span></li>
-        <li class="row"><span class="nm">Shrimp Salad</span><span class="ld"></span><span class="pr">100 <i>LE</i></span></li>
-        <li class="row"><span class="nm">Shrimp Tempura <span style="color:var(--muted);font-size:.85em">(6 pcs)</span></span><span class="ld"></span><span class="pr">100 <i>LE</i></span></li>
-      </ul>
-    </div>
-
-    <div class="sub">
-      <h3>Drinks</h3>
-      <ul class="items">
-        <li class="row"><span class="nm">Water</span><span class="ld"></span><span class="pr">15 <i>LE</i></span></li>
-        <li class="row"><span class="nm">V Cola</span><span class="ld"></span><span class="pr">25 <i>LE</i></span></li>
-        <li class="row"><span class="nm">Blue Tea</span><span class="ld"></span><span class="pr">80 <i>LE</i></span></li>
-      </ul>
-    </div>
-
-    <div class="sub">
-      <h3>Extras</h3>
-      <ul class="items">
-        <li class="row"><span class="nm">Ginger</span><span class="ld"></span><span class="pr">25 <i>LE</i></span></li>
-        <li class="row"><span class="nm">Wasabi</span><span class="ld"></span><span class="pr">25 <i>LE</i></span></li>
-        <li class="row"><span class="nm">Masago</span><span class="ld"></span><span class="pr">50 <i>LE</i></span></li>
-      </ul>
-    </div>
-
-    <div class="sub">
-      <h3>Sauces</h3>
-      <p class="sauces-note"><b>30 LE each</b></p>
-      <div class="sauces">
-        <span>Hot Mayo</span><span>Teriyaki</span><span>Sweet Chilli</span><span>Soya</span><span>Sriracha</span>
-      </div>
+        <div class="order-foot">
+          <p class="sum"><span id="osum">No items yet</span><b><span id="ototal">0</span><i>LE</i></b></p>
+          <button class="send" type="submit" id="osend" disabled>Send order on WhatsApp</button>
+        </div>
+        <p class="hint">This opens WhatsApp with your order already written, so you only press send. Nothing is charged on this site. No WhatsApp on this device? Call us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
+        <p class="sent" id="orderHint">WhatsApp should be opening. If nothing happened, message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
+      </form>
     </div>
   </section>
 
@@ -444,11 +317,105 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
           <label class="full">Time<input name="time" type="time" required></label>
           <label class="full">Note (optional)<textarea name="note" placeholder="Anything we should know"></textarea></label>
         </div>
-        <button type="submit">Request a table on WhatsApp</button>
+        <button class="send" type="submit">Request a table on WhatsApp</button>
         <p class="hint">This opens WhatsApp with your details already written, so you only press send. No WhatsApp on this device? Message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
         <p class="sent" id="bookHint">WhatsApp should be opening. If nothing happened, message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
       </form>
     </div>
+  </section>
+
+  <section class="sec" id="menu">
+    <div class="sec-head"><span class="script">The</span><h2>Menu</h2></div>
+    <p class="lede">The short version. Prices are in Egyptian pounds, and the full menu with photos has every roll, combo and side.</p>
+    <div class="mini">
+
+      <article class="mini-card">
+        <h3>Noodles</h3>
+        <ul>
+          <li><span>Classic Shrimp</span><span class="ld"></span><b>260 <i>LE</i></b></li>
+          <li><span>Classic Beef</span><span class="ld"></span><b>240 <i>LE</i></b></li>
+          <li><span>Beef Ramen</span><span class="ld"></span><b>250 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+      <article class="mini-card">
+        <h3>Fried Rolls</h3>
+        <p class="mnote">5 pcs, or 10 pcs</p>
+        <ul>
+          <li><span>Spicy Lemon</span><span class="ld"></span><b>150 <i>LE</i></b></li>
+          <li><span>New Hot Roll</span><span class="ld"></span><b>175 <i>LE</i></b></li>
+          <li><span>Volcano</span><span class="ld"></span><b>200 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+      <article class="mini-card">
+        <h3>Maki Rolls</h3>
+        <p class="mnote">5 pcs</p>
+        <ul>
+          <li><span>California</span><span class="ld"></span><b>125 <i>LE</i></b></li>
+          <li><span>New Philadelphia</span><span class="ld"></span><b>150 <i>LE</i></b></li>
+          <li><span>Philadelphia</span><span class="ld"></span><b>225 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+      <article class="mini-card">
+        <h3>Hosomaki</h3>
+        <p class="mnote">5 pcs</p>
+        <ul>
+          <li><span>Crab Maki</span><span class="ld"></span><b>120 <i>LE</i></b></li>
+          <li><span>Shrimp Maki</span><span class="ld"></span><b>135 <i>LE</i></b></li>
+          <li><span>Futomaki Roll</span><span class="ld"></span><b>150 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+      <article class="mini-card">
+        <h3>Hand Rolls</h3>
+        <ul>
+          <li><span>Crab</span><span class="ld"></span><b>75 <i>LE</i></b></li>
+          <li><span>Shrimp</span><span class="ld"></span><b>100 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+      <article class="mini-card">
+        <h3>Nigiri</h3>
+        <ul>
+          <li><span>Salmon</span><span class="ld"></span><b>40 <i>LE</i></b></li>
+          <li><span>Crab</span><span class="ld"></span><b>30 <i>LE</i></b></li>
+          <li><span>Shrimp Tempura</span><span class="ld"></span><b>35 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+      <article class="mini-card">
+        <h3>Combos</h3>
+        <p class="mnote">Rolls, plus nigiri on top</p>
+        <ul>
+          <li><span>Combo 15 pcs</span><span class="ld"></span><b>440 <i>LE</i></b></li>
+          <li><span>Combo 25 pcs</span><span class="ld"></span><b>750 <i>LE</i></b></li>
+          <li><span>Combo 45 pcs</span><span class="ld"></span><b>1,350 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+      <article class="mini-card">
+        <h3>Sashimi</h3>
+        <p class="mnote">Special item</p>
+        <ul>
+          <li><span>Salmon Sashimi</span><span class="ld"></span><b>180 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+      <article class="mini-card">
+        <h3>Sides &amp; Drinks</h3>
+        <ul>
+          <li><span>Crab Salad</span><span class="ld"></span><b>100 <i>LE</i></b></li>
+          <li><span>Shrimp Tempura (6 pcs)</span><span class="ld"></span><b>100 <i>LE</i></b></li>
+          <li><span>Water</span><span class="ld"></span><b>15 <i>LE</i></b></li>
+          <li><span>V Cola</span><span class="ld"></span><b>25 <i>LE</i></b></li>
+          <li><span>Sauces</span><span class="ld"></span><b>30 <i>LE</i></b></li>
+        </ul>
+      </article>
+
+    </div>
+    <a class="mini-full" href="https://sheriffsalem.github.io/sensei-sushi-menu/">Full menu with photos &#8594;</a>
   </section>
 
 </main>
@@ -458,21 +425,159 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
     <img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450" loading="lazy">
     <p class="thanks">Thank<span>You</span></p>
     <p class="ask">Have you had sushi today? If not, scroll back to the top.</p>
-    <p class="fine">Sensei Sushi &middot; Menu<br>All prices in Egyptian pounds (LE).</p>
+    <p class="fine">Sensei Sushi &middot; Takeaway &amp; Tables<br>All prices in Egyptian pounds (LE).</p>
     <a class="top" href="#top">Back to top &#8593;</a>
   </div>
 </footer>
 
 <script>
 (function(){
+  var NUM = '201094996401';
+
+  function fmt(n){ return n.toLocaleString('en-US'); }
+
+  var MENU = [
+    {g:'Noodles', items:[
+      ['Classic Shrimp',260],['Classic Beef',240],['Sweet & Sour Shrimp',270],
+      ['Creamy Sesame Noodles',240],['Beef Ramen',250]
+    ]},
+    {g:'Fried Rolls', items:[
+      ['Spicy Lemon \u00b7 5 pcs',150],['Spicy Lemon \u00b7 10 pcs',280],
+      ['New Hot Roll \u00b7 5 pcs',175],['New Hot Roll \u00b7 10 pcs',330],
+      ['Crispy Shrimp \u00b7 5 pcs',125],['Crispy Shrimp \u00b7 10 pcs',230],
+      ['Golden Lemon \u00b7 5 pcs',175],['Creamy Lava \u00b7 5 pcs',175],
+      ['Dragon Roll \u00b7 5 pcs',125],['Volcano \u00b7 5 pcs',200],
+      ['Hot Dynamite \u00b7 5 pcs',200],['Crispy Crab \u00b7 5 pcs',175]
+    ]},
+    {g:'Maki Rolls', items:[
+      ['California \u00b7 5 pcs',125],['Crab Masago \u00b7 5 pcs',150],['New Philadelphia \u00b7 5 pcs',150],
+      ['Pinky G Roll \u00b7 5 pcs',200],['Shrimp Paste \u00b7 5 pcs',175],['Alaska Roll \u00b7 5 pcs',125],
+      ['Smoked Salmon Roll \u00b7 5 pcs',150],['Merry Roll \u00b7 5 pcs',200],['Philadelphia \u00b7 5 pcs',225]
+    ]},
+    {g:'Hosomaki', items:[
+      ['Crab Maki \u00b7 5 pcs',120],['Shrimp Maki \u00b7 5 pcs',135],['Futomaki Roll \u00b7 5 pcs',150]
+    ]},
+    {g:'Hand Rolls', items:[
+      ['Crab',75],['Shrimp',100]
+    ]},
+    {g:'Nigiri', items:[
+      ['Salmon Nigiri',40],['Salmon Mayo Nigiri',40],['Crab Nigiri',30],['Red Caviar Nigiri',35],
+      ['Shrimp Nigiri',35],['Shrimp Tempura Nigiri',35],['Crab Tempura Nigiri',30]
+    ]},
+    {g:'Combos', items:[
+      ['Combo \u00b7 15 pcs',440],['Combo \u00b7 25 pcs',750],['Combo \u00b7 45 pcs',1350]
+    ]},
+    {g:'Sashimi', items:[
+      ['Salmon Sashimi',180]
+    ]},
+    {g:'Appetizers', items:[
+      ['Crab Salad',100],['Shrimp Salad',100],['Shrimp Tempura \u00b7 6 pcs',100]
+    ]},
+    {g:'Drinks', items:[
+      ['Water',15],['V Cola',25],['Blue Tea',80]
+    ]},
+    {g:'Extras', items:[
+      ['Ginger',25],['Wasabi',25],['Masago',50]
+    ]},
+    {g:'Sauces', items:[
+      ['Hot Mayo',30],['Teriyaki',30],['Sweet Chilli',30],['Soya',30],['Sriracha',30]
+    ]}
+  ];
+
+  var picker = document.getElementById('picker');
+  var rows = [];
+  var groups = [];
+
+  if (picker){
+    MENU.forEach(function(grp){
+      var d = document.createElement('details');
+      d.className = 'grp';
+
+      var s = document.createElement('summary');
+      var nm = document.createElement('span');
+      nm.className = 'gname';
+      nm.textContent = grp.g;
+      var gc = document.createElement('span');
+      gc.className = 'gcount';
+      gc.textContent = '0';
+      s.appendChild(nm);
+      s.appendChild(gc);
+      d.appendChild(s);
+
+      var body = document.createElement('div');
+      body.className = 'gbody';
+
+      grp.items.forEach(function(it){
+        var row = document.createElement('div');
+        row.className = 'pick';
+
+        var pn = document.createElement('span');
+        pn.className = 'pname';
+        pn.textContent = it[0];
+
+        var pp = document.createElement('span');
+        pp.className = 'pprice';
+        pp.innerHTML = fmt(it[1]) + ' <i>LE</i>';
+
+        var qw = document.createElement('span');
+        qw.className = 'qty';
+        qw.innerHTML = '<button type="button" class="q" data-d="-1" aria-label="One less">&#8722;</button>'
+          + '<b class="qn">0</b>'
+          + '<button type="button" class="q" data-d="1" aria-label="One more">+</button>';
+
+        row.appendChild(pn);
+        row.appendChild(pp);
+        row.appendChild(qw);
+
+        var rec = {name: it[0], price: it[1], qty: 0, el: row, qn: qw.querySelector('.qn')};
+
+        qw.addEventListener('click', function(e){
+          var b = e.target.closest('.q');
+          if (!b) return;
+          rec.qty = Math.max(0, Math.min(99, rec.qty + Number(b.getAttribute('data-d'))));
+          rec.qn.textContent = rec.qty;
+          row.classList.toggle('on', rec.qty > 0);
+          refresh();
+        });
+
+        rows.push(rec);
+        body.appendChild(row);
+      });
+
+      d.appendChild(body);
+      picker.appendChild(d);
+      groups.push({el: d, badge: gc, open: 0});
+    });
+  }
+
+  function refresh(){
+    var count = 0, total = 0;
+    rows.forEach(function(r){
+      if (r.qty > 0){ count += r.qty; total += r.qty * r.price; }
+    });
+    groups.forEach(function(g){
+      var n = 0;
+      rows.forEach(function(r){ if (r.qty > 0 && g.el.contains(r.el)) n += r.qty; });
+      g.badge.textContent = n ? (n + ' picked') : '0';
+      g.badge.classList.toggle('on', n > 0);
+    });
+    var sum = document.getElementById('osum');
+    var tot = document.getElementById('ototal');
+    var send = document.getElementById('osend');
+    if (sum) sum.textContent = count ? (count + (count === 1 ? ' item' : ' items')) : 'No items yet';
+    if (tot) tot.textContent = fmt(total);
+    if (send) send.disabled = count === 0;
+  }
+
+  // section nav highlight
   var links = Array.prototype.slice.call(document.querySelectorAll('.cats a'));
   var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
   var nav   = document.querySelector('.cats');
 
   function setActive(id){
     links.forEach(function(a){
-      var on = a.getAttribute('href') === '#' + id;
-      if (on) { a.setAttribute('aria-current','true'); } else { a.removeAttribute('aria-current'); }
+      if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
     });
     var cur = nav.querySelector('[aria-current="true"]');
     if (cur){
@@ -492,14 +597,43 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
     secs.forEach(function(s){ if (s) io.observe(s); });
   }
 
-  // hero link to first section
-  var cue = document.querySelector('.hero .cue:not(.cue-alt)');
-  if (cue) cue.addEventListener('click', function(){ setActive('noodles'); });
+  // takeaway order -> WhatsApp
+  var oform = document.getElementById('orderform');
+  if (oform){
+    oform.addEventListener('submit', function(e){
+      e.preventDefault();
+      var picked = rows.filter(function(r){ return r.qty > 0; });
+      if (!picked.length) return;
+      if (!oform.reportValidity()) return;
+
+      var name  = oform.elements.name.value.trim();
+      var phone = oform.elements.phone.value.trim();
+      var addr  = oform.elements.address.value.replace(/\s*\n\s*/g, ', ').trim();
+      var note  = oform.elements.note.value.trim();
+      var total = 0;
+      var lines = picked.map(function(r){
+        var line = r.qty * r.price;
+        total += line;
+        return r.qty + 'x ' + r.name + ' - ' + fmt(line) + ' LE';
+      });
+
+      var msg = 'Takeaway order - Sensei Sushi\n'
+        + 'Name: ' + name + '\n'
+        + 'Phone: ' + phone + '\n'
+        + 'Address: ' + addr + '\n'
+        + 'Order:\n' + lines.join('\n') + '\n'
+        + 'Total: ' + fmt(total) + ' LE\n'
+        + (note ? ('Note: ' + note + '\n') : '')
+        + '\nSent from the website home page.';
+
+      document.getElementById('orderHint').classList.add('on');
+      window.location.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
+    });
+  }
 
   // booking request -> WhatsApp
   var form = document.getElementById('bookform');
   if (form){
-    var num = '201094996401';
     var dateEl = form.elements.date;
     var now = new Date();
     var iso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
@@ -526,10 +660,10 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
         + 'Date: ' + dateTxt + '\n'
         + 'Time: ' + timeTxt + '\n'
         + (note ? ('Note: ' + note + '\n') : '')
-        + '\nSent from the website menu.';
+        + '\nSent from the website home page.';
 
       document.getElementById('bookHint').classList.add('on');
-      window.location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+      window.location.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
     });
   }
 })();
