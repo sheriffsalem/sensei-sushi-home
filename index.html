@@ -268,7 +268,7 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 @media(min-width:680px){.mgrid{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.mgrid{grid-template-columns:repeat(3,1fr)}}
 .mcard{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.mcard>img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 45%;background:var(--ink-3)}
+.mcard>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 45%;background:var(--ink-3)}
 .mcard.sq>img{aspect-ratio:1/1;object-position:center}
 .mbody{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;flex:1 1 auto}
 .mcard h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.22rem;letter-spacing:.03em;line-height:1}
@@ -378,7 +378,7 @@ body.has-cart{padding-bottom:86px}
     <p class="lede">Everything we make, with the price of every item. Prices in Egyptian pounds.</p>
     <div class="mgrid">
 <article class="mcard reveal">
-<img src="assets/card-noodles.jpg" alt="Noodles with shrimp and sesame" width="712" height="570" loading="lazy" decoding="async">
+<img src="assets/noodles.jpg" alt="Noodles with shrimp and sesame" loading="lazy" decoding="async">
 <div class="mbody"><h3>Noodles</h3>
 <div class="mlist">
 <div class="item"><span class="iname">Classic Shrimp</span><span class="iprice"><b>260</b><i class="u">LE</i></span></div>
@@ -388,7 +388,7 @@ body.has-cart{padding-bottom:86px}
 <div class="item"><span class="iname">Beef Ramen</span><span class="iprice"><b>250</b><i class="u">LE</i></span></div>
 </div></div></article>
 <article class="mcard sq reveal">
-<img src="assets/fried.jpg" alt="Fried sushi rolls with spicy mayo" width="700" height="700" loading="lazy" decoding="async">
+<img src="assets/fried.jpg" alt="Fried sushi rolls with spicy mayo" loading="lazy" decoding="async">
 <div class="mbody"><h3>Fried Rolls</h3>
 <p class="mnote">5 pcs, or 10 pcs</p>
 <div class="mlist">
@@ -403,7 +403,7 @@ body.has-cart{padding-bottom:86px}
 <div class="item"><span class="iname">Crispy Crab</span><span class="iprice"><i class="sz">5 pcs</i><b>175</b><i class="u">LE</i></span></div>
 </div></div></article>
 <article class="mcard reveal">
-<img src="assets/card-maki.jpg" alt="Maki rolls with salmon and avocado" width="712" height="570" loading="lazy" decoding="async">
+<img src="assets/maki.jpg" alt="Maki rolls with salmon and avocado" loading="lazy" decoding="async">
 <div class="mbody"><h3>Maki Rolls</h3>
 <p class="mnote">5 pcs</p>
 <div class="mlist">
@@ -418,7 +418,7 @@ body.has-cart{padding-bottom:86px}
 <div class="item"><span class="iname">Philadelphia</span><span class="iprice"><b>225</b><i class="u">LE</i></span></div>
 </div></div></article>
 <article class="mcard reveal">
-<img src="assets/card-hosomaki.jpg" alt="Hosomaki rolls on a black plate" width="712" height="570" loading="lazy" decoding="async">
+<img src="assets/hoso.jpg" alt="Hosomaki rolls on a black plate" loading="lazy" decoding="async">
 <div class="mbody"><h3>Hosomaki</h3>
 <p class="mnote">5 pcs</p>
 <div class="mlist">
@@ -433,7 +433,7 @@ body.has-cart{padding-bottom:86px}
 <div class="item"><span class="iname">Shrimp</span><span class="iprice"><b>100</b><i class="u">LE</i></span></div>
 </div></div></article>
 <article class="mcard reveal">
-<img src="assets/card-nigiri.jpg" alt="Nigiri with salmon, crab and caviar" width="712" height="570" loading="lazy" decoding="async">
+<img src="assets/nigiri.jpg" alt="Nigiri with salmon, crab and caviar" loading="lazy" decoding="async">
 <div class="mbody"><h3>Nigiri</h3>
 <div class="mlist">
 <div class="item"><span class="iname">Salmon Nigiri</span><span class="iprice"><b>40</b><i class="u">LE</i></span></div>
@@ -451,14 +451,14 @@ body.has-cart{padding-bottom:86px}
 <div class="item multi"><span class="iname">Combo</span><span class="iprice"><span class="ivar"><i class="sz">15 pcs</i><b>440</b><i class="u">LE</i></span><span class="ivar"><i class="sz">25 pcs</i><b>750</b><i class="u">LE</i></span><span class="ivar"><i class="sz">45 pcs</i><b>1,350</b><i class="u">LE</i></span></span></div>
 </div></div></article>
 <article class="mcard reveal">
-<img src="assets/card-sashimi.jpg" alt="Salmon sashimi with daikon and wasabi" width="712" height="570" loading="lazy" decoding="async">
+<img src="assets/sashimi.jpg" alt="Salmon sashimi with daikon and wasabi" loading="lazy" decoding="async">
 <div class="mbody"><h3>Sashimi</h3>
 <p class="mnote">Special item</p>
 <div class="mlist">
 <div class="item"><span class="iname">Salmon Sashimi</span><span class="iprice"><b>180</b><i class="u">LE</i></span></div>
 </div></div></article>
 <article class="mcard reveal">
-<img src="assets/card-sides.jpg" alt="Shrimp tempura with sauces and pickled ginger" width="712" height="570" loading="lazy" decoding="async">
+<img src="assets/sides.jpg" alt="Shrimp tempura with sauces and pickled ginger" loading="lazy" decoding="async">
 <div class="mbody"><h3>Sides</h3>
 <p class="mnote">Sauces 30 LE each</p>
 <div class="mlist">
