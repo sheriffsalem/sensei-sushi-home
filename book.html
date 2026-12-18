@@ -6,6 +6,7 @@
 <title>Book a table &mdash; Sensei Sushi</title>
 <meta name="description" content="Request a table at Sensei Sushi. Send your details on WhatsApp and the restaurant replies to confirm.">
 <meta name="theme-color" content="#0b0b0c">
+<script>if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('anim');</script>
 <link rel="canonical" href="https://sheriffsalem.github.io/sensei-sushi-home/book.html">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
@@ -86,7 +87,7 @@ ul{list-style:none;padding:0}
 .hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.3rem,14.5vw,7.6rem);line-height:.98;letter-spacing:.015em;margin:.06em 0 0;text-shadow:0 2px 22px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)}
 .hero h1 .l2{display:block;font-size:.64em;line-height:1.02;letter-spacing:.02em;margin-top:.1em;color:#efece6}
 .hero .ask{font-family:Caveat,cursive;font-size:clamp(1.25rem,4.6vw,1.9rem);color:#f2eee7;margin-top:.9rem;text-shadow:0 1px 12px rgba(0,0,0,.7)}
-.hero .cue{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;text-decoration:none;
+.cue{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;text-decoration:none;
   font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--white);
   border:1px solid var(--line-2);border-radius:999px;padding:.5rem .95rem}
 .hero .cue span{color:var(--red)}
@@ -333,26 +334,20 @@ body.has-cart{padding-bottom:86px}
 .psizes .sz .qc{font-size:.68rem;font-weight:800;color:var(--red);display:none}
 .psizes .sz.has .qc{display:inline}
 
-/* ---------- multi-page additions ---------- */
-.hero.slim{min-height:clamp(250px,44vh,380px)}
-.hero.slim h1{font-size:clamp(3.2rem,13vw,6.6rem)}
-.mlist .pick{border-top:1px solid rgba(255,255,255,.06);padding:.45rem 0}
-.mlist .pick:first-child{border-top:0}
-.pick .qn{color:#8c8a86}
-.pick.on .qn{color:var(--red)}
-.pick.on .pname{color:#fff}
-.cats a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
-.page-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.1rem}
-.page-cta .cue{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-size:.8rem;font-weight:600;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--white);border:1px solid var(--line-2);border-radius:999px;
-  padding:.82rem 1.1rem;background:transparent;transition:border-color .15s,background .15s}
-.page-cta .cue span{color:var(--red)}
-.page-cta .cue:hover{border-color:var(--red)}
-.page-cta .cue.cue-alt{background:var(--red);border-color:var(--red);color:#fff}
-.page-cta .cue.cue-alt span{color:#fff}
-.page-cta .cue.cue-alt:hover{background:#a80b0c;border-color:#a80b0c}
-.page-cta .mini-full{margin-top:0}
-.bar a{display:flex;align-items:center;text-decoration:none}
+/* ---------- motion ---------- */
+@keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes heroPhoto{from{opacity:.45}to{opacity:1}}
+.hero img{animation:heroPhoto 1.2s ease-out both}
+.hero .hero-in>*{animation:heroUp .8s cubic-bezier(.22,.61,.36,1) both}
+.hero h1{animation-delay:.07s}
+.hero .ask{animation-delay:.14s}
+.hero .hero-cta{animation-delay:.21s}
+.anim .reveal{opacity:0;transform:translateY(18px);transition:opacity .62s ease,transform .62s cubic-bezier(.22,.61,.36,1)}
+.anim .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .hero img,.hero .hero-in>*{animation:none!important}
+  .anim .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
 </style>
 </head>
 <body id="top">
@@ -374,7 +369,7 @@ body.has-cart{padding-bottom:86px}
 
 <main>
 
-  <section class="sec" id="book">
+  <section class="sec reveal" id="book">
     <div class="sec-head"><span class="script">Book</span><h2>A Table</h2></div>
     <p class="lede">Send your details and we will reply on WhatsApp to confirm. The table is not booked until we confirm it.</p>
     <div class="book">
@@ -398,7 +393,7 @@ body.has-cart{padding-bottom:86px}
     </div>
   </section>
 
-  <section class="sec more">
+  <section class="sec more reveal">
     <p class="lede">Hungry already? The full menu with prices is one tap away.</p>
     <div class="page-cta">
       <a class="cue cue-alt" href="order.html"><span>&#43;</span> Order takeaway</a>
@@ -417,6 +412,27 @@ body.has-cart{padding-bottom:86px}
     <a class="top" href="#top">Back to top &#8593;</a>
   </div>
 </footer>
+<script>
+(function(){
+  if(!document.documentElement.classList.contains('anim'))return;
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!els.length||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(en){
+    for(var i=0;i<en.length;i++){
+      if(!en[i].isIntersecting)continue;
+      var el=en[i].target, d=parseInt(el.getAttribute('data-d')||'0',10);
+      io.unobserve(el);
+      if(d)setTimeout(function(t){return function(){t.classList.add('in')}}(el),d);
+      else el.classList.add('in');
+    }
+  },{rootMargin:'0px 0px -5% 0px',threshold:0.05});
+  els.forEach(function(el){
+    var sibs=[].slice.call(el.parentNode.children), idx=sibs.indexOf(el);
+    if(idx>0)el.setAttribute('data-d',String(Math.min(idx,3)*70));
+    io.observe(el);
+  });
+})();
+</script>
 
 <script>
 (function(){

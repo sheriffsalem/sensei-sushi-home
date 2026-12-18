@@ -6,6 +6,7 @@
 <title>Order takeaway &mdash; Sensei Sushi</title>
 <meta name="description" content="Build your takeaway order from the full Sensei Sushi menu and send it on WhatsApp. The restaurant replies to confirm the order and the total.">
 <meta name="theme-color" content="#0b0b0c">
+<script>if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('anim');</script>
 <link rel="canonical" href="https://sheriffsalem.github.io/sensei-sushi-home/order.html">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
@@ -86,7 +87,7 @@ ul{list-style:none;padding:0}
 .hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.3rem,14.5vw,7.6rem);line-height:.98;letter-spacing:.015em;margin:.06em 0 0;text-shadow:0 2px 22px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)}
 .hero h1 .l2{display:block;font-size:.64em;line-height:1.02;letter-spacing:.02em;margin-top:.1em;color:#efece6}
 .hero .ask{font-family:Caveat,cursive;font-size:clamp(1.25rem,4.6vw,1.9rem);color:#f2eee7;margin-top:.9rem;text-shadow:0 1px 12px rgba(0,0,0,.7)}
-.hero .cue{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;text-decoration:none;
+.cue{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;text-decoration:none;
   font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--white);
   border:1px solid var(--line-2);border-radius:999px;padding:.5rem .95rem}
 .hero .cue span{color:var(--red)}
@@ -333,26 +334,20 @@ body.has-cart{padding-bottom:86px}
 .psizes .sz .qc{font-size:.68rem;font-weight:800;color:var(--red);display:none}
 .psizes .sz.has .qc{display:inline}
 
-/* ---------- multi-page additions ---------- */
-.hero.slim{min-height:clamp(250px,44vh,380px)}
-.hero.slim h1{font-size:clamp(3.2rem,13vw,6.6rem)}
-.mlist .pick{border-top:1px solid rgba(255,255,255,.06);padding:.45rem 0}
-.mlist .pick:first-child{border-top:0}
-.pick .qn{color:#8c8a86}
-.pick.on .qn{color:var(--red)}
-.pick.on .pname{color:#fff}
-.cats a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
-.page-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.1rem}
-.page-cta .cue{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-size:.8rem;font-weight:600;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--white);border:1px solid var(--line-2);border-radius:999px;
-  padding:.82rem 1.1rem;background:transparent;transition:border-color .15s,background .15s}
-.page-cta .cue span{color:var(--red)}
-.page-cta .cue:hover{border-color:var(--red)}
-.page-cta .cue.cue-alt{background:var(--red);border-color:var(--red);color:#fff}
-.page-cta .cue.cue-alt span{color:#fff}
-.page-cta .cue.cue-alt:hover{background:#a80b0c;border-color:#a80b0c}
-.page-cta .mini-full{margin-top:0}
-.bar a{display:flex;align-items:center;text-decoration:none}
+/* ---------- motion ---------- */
+@keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes heroPhoto{from{opacity:.45}to{opacity:1}}
+.hero img{animation:heroPhoto 1.2s ease-out both}
+.hero .hero-in>*{animation:heroUp .8s cubic-bezier(.22,.61,.36,1) both}
+.hero h1{animation-delay:.07s}
+.hero .ask{animation-delay:.14s}
+.hero .hero-cta{animation-delay:.21s}
+.anim .reveal{opacity:0;transform:translateY(18px);transition:opacity .62s ease,transform .62s cubic-bezier(.22,.61,.36,1)}
+.anim .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .hero img,.hero .hero-in>*{animation:none!important}
+  .anim .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
 </style>
 </head>
 <body id="top">
@@ -374,11 +369,11 @@ body.has-cart{padding-bottom:86px}
 
 <main>
 
-  <section class="sec" id="pick">
+  <section class="sec reveal" id="pick">
     <div class="sec-head"><span class="script">Pick</span><h2>From the menu</h2></div>
     <p class="lede">Every item with its price. The total follows you down the page. Prices in Egyptian pounds.</p>
     <div class="mgrid">
-<article class="mcard">
+<article class="mcard reveal">
 <img src="assets/noodles.jpg" alt="Noodles with shrimp and sesame" loading="lazy" decoding="async">
 <div class="mbody"><h3>Noodles</h3>
 <div class="mlist">
@@ -388,7 +383,7 @@ body.has-cart{padding-bottom:86px}
 <div class="pick" data-id="i3"><span class="pname">Creamy Sesame Noodles</span><span class="pprice">240 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i3" data-d="-1" aria-label="One less for Creamy Sesame Noodles">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i3" data-d="1" aria-label="One more Creamy Sesame Noodles">+</button></span></div>
 <div class="pick" data-id="i4"><span class="pname">Beef Ramen</span><span class="pprice">250 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i4" data-d="-1" aria-label="One less for Beef Ramen">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i4" data-d="1" aria-label="One more Beef Ramen">+</button></span></div>
 </div></div></article>
-<article class="mcard sq">
+<article class="mcard sq reveal">
 <img src="assets/fried.jpg" alt="Fried sushi rolls with spicy mayo" loading="lazy" decoding="async">
 <div class="mbody"><h3>Fried Rolls</h3>
 <p class="mnote">5 pcs, or 10 pcs</p>
@@ -403,7 +398,7 @@ body.has-cart{padding-bottom:86px}
 <div class="pick" data-id="i12"><span class="pname">Hot Dynamite</span><span class="pprice"><i class="sz">5 pcs</i>200 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i12" data-d="-1" aria-label="One less for Hot Dynamite">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i12" data-d="1" aria-label="One more Hot Dynamite">+</button></span></div>
 <div class="pick" data-id="i13"><span class="pname">Crispy Crab</span><span class="pprice"><i class="sz">5 pcs</i>175 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i13" data-d="-1" aria-label="One less for Crispy Crab">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i13" data-d="1" aria-label="One more Crispy Crab">+</button></span></div>
 </div></div></article>
-<article class="mcard">
+<article class="mcard reveal">
 <img src="assets/maki.jpg" alt="Maki rolls with salmon and avocado" loading="lazy" decoding="async">
 <div class="mbody"><h3>Maki Rolls</h3>
 <p class="mnote">5 pcs</p>
@@ -418,7 +413,7 @@ body.has-cart{padding-bottom:86px}
 <div class="pick" data-id="i21"><span class="pname">Merry Roll</span><span class="pprice">200 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i21" data-d="-1" aria-label="One less for Merry Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i21" data-d="1" aria-label="One more Merry Roll">+</button></span></div>
 <div class="pick" data-id="i22"><span class="pname">Philadelphia</span><span class="pprice">225 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i22" data-d="-1" aria-label="One less for Philadelphia">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i22" data-d="1" aria-label="One more Philadelphia">+</button></span></div>
 </div></div></article>
-<article class="mcard">
+<article class="mcard reveal">
 <img src="assets/hoso.jpg" alt="Hosomaki rolls on a black plate" loading="lazy" decoding="async">
 <div class="mbody"><h3>Hosomaki</h3>
 <p class="mnote">5 pcs</p>
@@ -427,13 +422,13 @@ body.has-cart{padding-bottom:86px}
 <div class="pick" data-id="i24"><span class="pname">Shrimp Maki</span><span class="pprice">135 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i24" data-d="-1" aria-label="One less for Shrimp Maki">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i24" data-d="1" aria-label="One more Shrimp Maki">+</button></span></div>
 <div class="pick" data-id="i25"><span class="pname">Futomaki Roll</span><span class="pprice">150 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i25" data-d="-1" aria-label="One less for Futomaki Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i25" data-d="1" aria-label="One more Futomaki Roll">+</button></span></div>
 </div></div></article>
-<article class="mcard">
+<article class="mcard reveal">
 <div class="mbody"><h3>Hand Rolls</h3>
 <div class="mlist">
 <div class="pick" data-id="i26"><span class="pname">Crab</span><span class="pprice">75 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i26" data-d="-1" aria-label="One less for Crab">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i26" data-d="1" aria-label="One more Crab">+</button></span></div>
 <div class="pick" data-id="i27"><span class="pname">Shrimp</span><span class="pprice">100 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i27" data-d="-1" aria-label="One less for Shrimp">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i27" data-d="1" aria-label="One more Shrimp">+</button></span></div>
 </div></div></article>
-<article class="mcard">
+<article class="mcard reveal">
 <img src="assets/nigiri.jpg" alt="Nigiri with salmon, crab and caviar" loading="lazy" decoding="async">
 <div class="mbody"><h3>Nigiri</h3>
 <div class="mlist">
@@ -445,20 +440,20 @@ body.has-cart{padding-bottom:86px}
 <div class="pick" data-id="i33"><span class="pname">Shrimp Tempura Nigiri</span><span class="pprice">35 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i33" data-d="-1" aria-label="One less for Shrimp Tempura Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i33" data-d="1" aria-label="One more Shrimp Tempura Nigiri">+</button></span></div>
 <div class="pick" data-id="i34"><span class="pname">Crab Tempura Nigiri</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i34" data-d="-1" aria-label="One less for Crab Tempura Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i34" data-d="1" aria-label="One more Crab Tempura Nigiri">+</button></span></div>
 </div></div></article>
-<article class="mcard">
+<article class="mcard reveal">
 <div class="mbody"><h3>Combos</h3>
 <p class="mnote">Rolls, plus nigiri on top</p>
 <div class="mlist">
 <div class="pick multi" data-id="i35"><span class="pname">Combo</span><span class="psizes" role="group" aria-label="Size for Combo"><button type="button" class="sz" data-id="i35" data-v="0" aria-pressed="true">15 pcs<i>440</i><b class="qc"></b></button><button type="button" class="sz" data-id="i35" data-v="1" aria-pressed="false">25 pcs<i>750</i><b class="qc"></b></button><button type="button" class="sz" data-id="i35" data-v="2" aria-pressed="false">45 pcs<i>1,350</i><b class="qc"></b></button></span><span class="qty"><button type="button" class="q" data-id="i35" data-d="-1" aria-label="One less for Combo">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i35" data-d="1" aria-label="One more Combo">+</button></span></div>
 </div></div></article>
-<article class="mcard">
+<article class="mcard reveal">
 <img src="assets/sashimi.jpg" alt="Salmon sashimi with daikon and wasabi" loading="lazy" decoding="async">
 <div class="mbody"><h3>Sashimi</h3>
 <p class="mnote">Special item</p>
 <div class="mlist">
 <div class="pick" data-id="i36"><span class="pname">Salmon Sashimi</span><span class="pprice">180 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i36" data-d="-1" aria-label="One less for Salmon Sashimi">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i36" data-d="1" aria-label="One more Salmon Sashimi">+</button></span></div>
 </div></div></article>
-<article class="mcard">
+<article class="mcard reveal">
 <img src="assets/sides.jpg" alt="Shrimp tempura with sauces and pickled ginger" loading="lazy" decoding="async">
 <div class="mbody"><h3>Sides</h3>
 <p class="mnote">Sauces 30 LE each</p>
@@ -475,7 +470,7 @@ body.has-cart{padding-bottom:86px}
 <div class="pick" data-id="i46"><span class="pname">Sauce · Soya</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i46" data-d="-1" aria-label="One less for Sauce · Soya">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i46" data-d="1" aria-label="One more Sauce · Soya">+</button></span></div>
 <div class="pick" data-id="i47"><span class="pname">Sauce · Sriracha</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i47" data-d="-1" aria-label="One less for Sauce · Sriracha">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i47" data-d="1" aria-label="One more Sauce · Sriracha">+</button></span></div>
 </div></div></article>
-<article class="mcard">
+<article class="mcard reveal">
 <div class="mbody"><h3>Drinks</h3>
 <div class="mlist">
 <div class="pick" data-id="i48"><span class="pname">Water</span><span class="pprice">15 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i48" data-d="-1" aria-label="One less for Water">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i48" data-d="1" aria-label="One more Water">+</button></span></div>
@@ -485,7 +480,7 @@ body.has-cart{padding-bottom:86px}
     </div>
   </section>
 
-  <section class="sec" id="details">
+  <section class="sec reveal" id="details">
     <div class="sec-head"><span class="script">Send</span><h2>Your details</h2></div>
     <p class="lede">We reply on WhatsApp to confirm the order and the total.</p>
     <div class="book">
@@ -506,7 +501,7 @@ body.has-cart{padding-bottom:86px}
     </div>
   </section>
 
-  <section class="sec more">
+  <section class="sec more reveal">
     <p class="lede">Want to see every roll and combo on its own page, with the photos at full size?</p>
     <a class="mini-full" href="https://sheriffsalem.github.io/sensei-sushi-menu/">Full menu with photos &#8594;</a>
   </section>
@@ -529,6 +524,27 @@ body.has-cart{padding-bottom:86px}
     <a class="top" href="#top">Back to top &#8593;</a>
   </div>
 </footer>
+<script>
+(function(){
+  if(!document.documentElement.classList.contains('anim'))return;
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!els.length||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(en){
+    for(var i=0;i<en.length;i++){
+      if(!en[i].isIntersecting)continue;
+      var el=en[i].target, d=parseInt(el.getAttribute('data-d')||'0',10);
+      io.unobserve(el);
+      if(d)setTimeout(function(t){return function(){t.classList.add('in')}}(el),d);
+      else el.classList.add('in');
+    }
+  },{rootMargin:'0px 0px -5% 0px',threshold:0.05});
+  els.forEach(function(el){
+    var sibs=[].slice.call(el.parentNode.children), idx=sibs.indexOf(el);
+    if(idx>0)el.setAttribute('data-d',String(Math.min(idx,3)*70));
+    io.observe(el);
+  });
+})();
+</script>
 
 <script>
 (function(){
