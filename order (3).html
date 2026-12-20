@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order takeaway &mdash; Sensei Sushi</title>
+<meta name="description" content="Build your takeaway order from the full Sensei Sushi menu and send it on WhatsApp. The restaurant replies to confirm the order and the total.">
+<meta name="theme-color" content="#0b0b0c">
+<script>if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('anim');</script>
+<link rel="canonical" href="https://sheriffsalem.github.io/sensei-sushi-home/order.html">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<meta property="og:site_name" content="Sensei Sushi">
+<meta property="og:url" content="https://sheriffsalem.github.io/sensei-sushi-home/order.html">
+<meta property="og:title" content="Order takeaway &mdash; Sensei Sushi">
+<meta property="og:description" content="Build your takeaway order from the full Sensei Sushi menu and send it on WhatsApp. The restaurant replies to confirm the order and the total.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sheriffsalem.github.io/sensei-sushi-home/assets/link-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sensei Sushi logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Order takeaway &mdash; Sensei Sushi">
+<meta name="twitter:description" content="Build your takeaway order from the full Sensei Sushi menu and send it on WhatsApp. The restaurant replies to confirm the order and the total.">
+<meta name="twitter:image" content="https://sheriffsalem.github.io/sensei-sushi-home/assets/link-card.png">
+<meta name="twitter:image:alt" content="Sensei Sushi logo">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+<style>
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/anton.woff2) format("woff2")}
+@font-face{font-family:"Caveat Brush";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/caveat-brush.woff2) format("woff2")}
+@font-face{font-family:Caveat;font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/caveat.woff2) format("woff2")}
+
+:root{
+  --ink:#0b0b0c;
+  --ink-2:#121214;
+  --ink-3:#191a1d;
+  --line:rgba(255,255,255,.13);
+  --line-2:rgba(255,255,255,.26);
+  --white:#f6f2ea;
+  --muted:#a8a6a2;
+  --red:#da0f10;
+  --red-2:#a80b0c;
+  --pad:clamp(1rem,4vw,2.5rem);
+  --max:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+
+/* ---------- sticky chrome ---------- */
+.chrome{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem var(--pad);max-width:var(--max);margin:0 auto}
+.bar img{height:34px;width:auto}
+.bar .tag{font-family:Caveat,cursive;font-size:1rem;color:var(--muted);letter-spacing:.01em}
+@media(max-width:420px){.bar .tag{display:none}}
+.cats{display:flex;gap:.4rem;overflow-x:auto;padding:.1rem var(--pad) .6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;max-width:var(--max);margin:0 auto}
+.cats::-webkit-scrollbar{display:none}
+.cats a{
+  flex:0 0 auto;scroll-snap-align:center;text-decoration:none;
+  font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);padding:.42rem .78rem;border:1px solid var(--line);border-radius:999px;
+  transition:color .15s,border-color .15s,background .15s;white-space:nowrap;
+}
+.cats a:hover{color:var(--white);border-color:var(--line-2)}
+.cats a[aria-current="true"]{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:clamp(420px,74vh,660px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-2}
+@media(min-width:900px){.hero img{object-position:center 66%}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(11,11,12,.62) 0%,rgba(11,11,12,.26) 44%,rgba(11,11,12,0) 70%),
+    linear-gradient(180deg,rgba(11,11,12,.42) 0%,rgba(11,11,12,.04) 24%,rgba(11,11,12,.20) 58%,rgba(11,11,12,.80) 94%,var(--ink) 100%)}
+.hero-in{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(1.6rem,5vw,3rem)}
+.hero .script{display:block;font-family:"Caveat Brush",cursive;color:var(--red);font-size:clamp(2.1rem,8.5vw,4rem);line-height:.9;transform:rotate(-2.5deg);transform-origin:left bottom;margin-left:.15em;padding-bottom:.12em;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.3rem,14.5vw,7.6rem);line-height:.98;letter-spacing:.015em;margin:.06em 0 0;text-shadow:0 2px 22px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)}
+.hero h1 .l2{display:block;font-size:.64em;line-height:1.02;letter-spacing:.02em;margin-top:.1em;color:#efece6}
+.hero .ask{font-family:Caveat,cursive;font-size:clamp(1.25rem,4.6vw,1.9rem);color:#f2eee7;margin-top:.9rem;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.cue{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;text-decoration:none;
+  font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--white);
+  border:1px solid var(--line-2);border-radius:999px;padding:.5rem .95rem}
+.hero .cue span{color:var(--red)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+.hero .cue{margin-top:0}
+.cue-alt{background:var(--red);border-color:var(--red);color:#fff}
+.cue-alt span{color:#fff}
+
+/* ---------- sections ---------- */
+main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:clamp(2.4rem,7vw,4.5rem) 0 0;scroll-margin-top:104px}
+.sec-head{margin-bottom:1.1rem}
+.sec-head .script{display:block;font-family:"Caveat Brush",cursive;color:var(--red);
+  font-size:clamp(1.7rem,6.4vw,2.7rem);line-height:.95;transform:rotate(-2.5deg);transform-origin:left bottom;margin-left:.1em;position:relative;z-index:1}
+.sec-head h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;
+  font-size:clamp(2.6rem,12vw,5rem);line-height:.86;margin-top:-.12em;letter-spacing:.005em}
+.sec-img{width:100%;aspect-ratio:4/3;max-height:340px;object-fit:cover;object-position:center 42%;border-radius:14px;margin:1rem 0 1.3rem;
+  filter:saturate(1.02);background:var(--ink-3)}
+.sec-img.square{aspect-ratio:1/1;max-width:420px;margin-left:auto;margin-right:auto;object-position:center}
+.lede{color:var(--muted);font-size:.92rem;max-width:52ch;margin-bottom:1rem}
+
+/* ---------- item rows ---------- */
+.items{display:flex;flex-direction:column}
+.row{display:flex;align-items:baseline;gap:.55rem;padding:.62rem 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.row:last-child{border-bottom:0}
+.row .nm{flex:0 1 auto;font-size:1rem;font-weight:500;letter-spacing:.01em}
+.row .ld{flex:1 1 auto;border-bottom:1px dotted rgba(255,255,255,.24);transform:translateY(-.28em);min-width:1.2rem}
+.row .pr{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.98rem}
+.row .pr i{font-style:normal;font-weight:600;font-size:.72em;color:var(--muted);letter-spacing:.04em;margin-left:.1em}
+.row .p1,.row .p2{width:4.1rem;text-align:right;flex:0 0 auto}
+.row .p2{color:#d9d6d1}
+.row .p2 i{color:#8c8a86}
+.row .dash{color:#5c5a57;font-weight:400}
+.row.big .pr{font-size:1.05rem}
+.cols{display:flex;gap:.55rem;padding:.1rem 0 .5rem;border-bottom:1px solid var(--line-2);margin-bottom:.15rem}
+.cols span{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.cols .nm{flex:1}
+.cols .p1,.cols .p2{width:4.1rem;text-align:right;flex:0 0 auto}
+@media(max-width:360px){
+  .row .p1,.row .p2,.cols .p1,.cols .p2{width:3.4rem}
+  .row .nm{font-size:.95rem}
+}
+
+/* ---------- combos ---------- */
+.combos{display:grid;gap:.9rem;margin-top:.4rem}
+@media(min-width:760px){.combos{grid-template-columns:repeat(3,1fr);gap:1.1rem;align-items:start}}
+.combo{position:relative;background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.1rem 1.1rem;display:flex;flex-direction:column}
+.combo .size{display:flex;align-items:baseline;gap:.35rem}
+.combo .size b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2.5rem;line-height:1}
+.combo .size span{font-family:"Caveat Brush",cursive;color:var(--red);font-size:1.35rem}
+.combo .lbl{font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:.85rem 0 .45rem}
+.combo ul{display:flex;flex-direction:column;gap:.18rem}
+.combo li{font-size:.9rem;color:#e6e2dc;display:flex;gap:.5rem;align-items:baseline}
+.combo li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);flex:0 0 auto;transform:translateY(-1px)}
+.combo .plus{margin-top:.9rem;font-size:.8rem;font-weight:600;color:var(--white);background:rgba(218,15,16,.16);border:1px solid rgba(218,15,16,.4);border-radius:10px;padding:.45rem .6rem;text-align:center}
+.combo .price{margin-top:1rem;display:flex;align-items:baseline;gap:.4rem;justify-content:center;padding-top:.9rem;border-top:1px solid var(--line)}
+.combo .price em{font-style:normal;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.combo .price b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2.05rem;line-height:1}
+.combo .price i{font-style:normal;font-weight:700;font-size:.78rem;color:var(--muted)}
+
+/* ---------- sashimi feature ---------- */
+.feature{background:linear-gradient(160deg,#c2201a,#8e150f 65%,#6d100b);border-radius:18px;padding:1.4rem 1.2rem;margin-top:1rem;
+  display:grid;gap:1.1rem;position:relative;overflow:hidden}
+@media(min-width:720px){.feature{grid-template-columns:1.05fr .95fr;align-items:center;padding:1.8rem 1.8rem}}
+.feature .badge{position:absolute;top:.9rem;right:.9rem;width:74px;height:74px;border-radius:50%;
+  background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;
+  font-size:.53rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.25;
+  transform:rotate(9deg);box-shadow:0 6px 22px rgba(0,0,0,.45);z-index:2}
+.feature .script{font-family:"Caveat Brush",cursive;font-size:clamp(1.6rem,6vw,2.3rem);color:#fff;line-height:.95;display:block}
+.feature h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.3rem,10vw,4rem);line-height:.86;margin-top:-.1em}
+.feature .price{display:inline-flex;align-items:baseline;gap:.45rem;margin-top:1rem;background:#111;border-radius:12px;padding:.6rem 1rem}
+.feature .price em{font-style:normal;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:#cfcac3}
+.feature .price b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.85rem;line-height:1}
+.feature .price i{font-style:normal;font-weight:700;font-size:.75rem;color:#cfcac3}
+.feature img{width:100%;height:100%;max-height:340px;object-fit:cover;border-radius:12px;order:-1}
+@media(min-width:720px){.feature img{order:0}}
+
+/* ---------- sides & drinks ---------- */
+.sub{margin-top:1.6rem}
+.sub:first-of-type{margin-top:.6rem}
+.sub h3{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+  padding-bottom:.5rem;border-bottom:1px solid var(--line-2);margin-bottom:.35rem}
+.sauces{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.sauces span{font-size:.82rem;font-weight:600;padding:.4rem .8rem;border-radius:999px;background:rgba(218,15,16,.14);border:1px solid rgba(218,15,16,.38)}
+.sauces-note{font-size:.85rem;color:var(--muted);margin-top:.7rem}
+.sauces-note b{color:var(--white);font-weight:700}
+
+
+/* ---------- booking ---------- */
+.book{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.05rem 1.15rem;margin-top:1rem}
+@media(min-width:720px){.book{padding:1.6rem 1.7rem 1.5rem}}
+.book .grid{display:grid;grid-template-columns:1fr;gap:.7rem}
+@media(min-width:520px){.book .grid{grid-template-columns:1fr 1fr}}
+.book .grid .full{grid-column:1/-1}
+.book label{display:flex;flex-direction:column;gap:.35rem;font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-width:0}
+.book input,.book select,.book textarea{font:inherit;font-size:1rem;line-height:1.3;color:var(--white);background:#0e0e10;border:1px solid var(--line-2);border-radius:10px;padding:.68rem .72rem;width:100%;min-width:0}
+.book select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8c8a86 50%),linear-gradient(135deg,#8c8a86 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:2.1rem}
+.book textarea{min-height:74px;resize:vertical}
+.book input:focus,.book select:focus,.book textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(218,15,16,.18)}
+.book .send{margin-top:1rem;width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:700;font-size:1rem;color:#fff;background:var(--red);border:0;border-radius:12px;padding:.95rem 1rem;cursor:pointer;transition:background .15s}
+.book .send:hover{background:#a80b0c}
+.book .hint{margin-top:.85rem;font-size:.8rem;line-height:1.6;color:var(--muted)}
+.book .hint a,.book .sent a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
+.book .sent{display:none;margin-top:.7rem;font-size:.84rem;line-height:1.6;color:var(--white)}
+.book .sent.on{display:block}
+
+/* ---------- footer ---------- */
+footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);background:var(--ink-2)}
+.foot{max-width:var(--max);margin:0 auto;padding:2.6rem var(--pad) 2.4rem;text-align:center}
+.foot img{height:34px;width:auto;margin:0 auto 1.4rem;opacity:.95}
+.foot .thanks{font-family:"Caveat Brush",cursive;color:var(--red);font-size:clamp(1.9rem,7vw,2.6rem);line-height:1;transform:rotate(-2deg);display:inline-block}
+.foot .thanks span{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:var(--white);
+  font-size:clamp(1.7rem,6.5vw,2.3rem);letter-spacing:.06em;transform:rotate(0);margin-top:.1rem}
+.foot .ask{font-family:Caveat,cursive;font-size:1.15rem;color:#ded9d2;margin-top:1.3rem}
+.foot .fine{font-size:.74rem;color:#7f7d79;margin-top:1.6rem;letter-spacing:.04em;line-height:1.7}
+.top{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.3rem;text-decoration:none;font-size:.72rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.42rem .85rem}
+.top:hover{color:var(--white);border-color:var(--line-2)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- home additions ---------- */
+.hero-cta.big .cue{padding:.82rem 1.1rem;font-size:.8rem;letter-spacing:.12em}
+@media(min-width:760px){.cats{justify-content:center}}
+@media(max-width:420px){.cats a{padding:.42rem .6rem;font-size:.74rem}}
+.hero-cta.big{gap:.5rem;margin-top:1.15rem}
+
+.picker{margin-top:.5rem}
+.grp{border-top:1px solid var(--line)}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.8rem .1rem}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary .gname{flex:1 1 auto;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;
+  letter-spacing:.03em;font-size:1.02rem;line-height:1}
+.grp>summary .gcount{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:.22rem .5rem;white-space:nowrap}
+.grp>summary .gcount.on{color:#fff;background:var(--red);border-color:var(--red)}
+.grp>summary::after{content:"+";font-family:Anton,Impact,sans-serif;color:var(--red);font-size:1.15rem;line-height:1;width:1rem;text-align:center}
+.grp[open]>summary::after{content:"\2212"}
+.grp .gbody{padding-bottom:.4rem}
+.pick{display:flex;align-items:center;gap:.55rem;padding:.42rem .1rem}
+.pick .pname{flex:1 1 auto;font-size:.93rem;line-height:1.3;min-width:0}
+.pick .pprice{font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#d9d6d1}
+.pick .pprice i{font-style:normal;font-weight:600;font-size:.74em;color:var(--muted);margin-left:.15em}
+.qty{display:flex;align-items:center;flex:0 0 auto}
+.q{width:32px;height:32px;padding:0;border-radius:9px;border:1px solid var(--line-2);background:#0e0e10;color:var(--white);
+  font-family:inherit;font-size:1.05rem;line-height:1;display:grid;place-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.q:hover{border-color:var(--red)}
+.q:active{background:var(--red);border-color:var(--red)}
+.qn{min-width:1.55rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;font-size:.92rem}
+.pick.on .pname{color:#fff}
+.pick.on .qn{color:var(--red)}
+
+.order-foot{margin-top:1.1rem;padding:.9rem 0 .1rem;border-top:1px solid var(--line-2)}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;font-size:.72rem;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.sum b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.45rem;line-height:1;color:var(--white);letter-spacing:.02em}
+.sum b i{font-style:normal;font-weight:700;font-size:.62em;color:var(--muted);margin-left:.18em}
+.book .send:disabled{background:#3a3a3d;color:#9c9a96;cursor:not-allowed}
+.formnote{margin-top:.7rem;font-size:.82rem;line-height:1.6;color:var(--muted)}
+.formnote b{color:var(--white);font-weight:700}
+
+.mini{display:grid;gap:.8rem;margin-top:.7rem}
+@media(min-width:600px){.mini{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.mini{grid-template-columns:repeat(3,1fr)}}
+.mini-card{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:14px;padding:.95rem 1rem 1rem}
+.mini-card h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.2rem;letter-spacing:.03em;line-height:1}
+.mini-card .mnote{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-top:.3rem}
+.mini-card ul{display:flex;flex-direction:column;gap:.34rem;margin-top:.6rem}
+.mini-card li{display:flex;align-items:baseline;gap:.4rem;font-size:.9rem}
+.mini-card li .ld{flex:1 1 auto;border-bottom:1px dotted rgba(255,255,255,.2);transform:translateY(-.22em);min-width:.8rem}
+.mini-card li b{font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
+.mini-card li b i{font-style:normal;font-weight:600;font-size:.72em;color:var(--muted);margin-left:.1em}
+.mini-full{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;text-decoration:none;font-size:.7rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--white);border:1px solid var(--line-2);border-radius:999px;padding:.45rem .9rem}
+.mini-full:hover{border-color:var(--red);color:#fff}
+
+/* ---------- menu cards + cart ---------- */
+.mgrid{display:grid;gap:.9rem;margin-top:.9rem}
+@media(min-width:680px){.mgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+.mcard{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.mcard>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 45%;background:var(--ink-3)}
+.mcard.sq>img{aspect-ratio:1/1;object-position:center}
+.mbody{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;flex:1 1 auto}
+.mcard h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.22rem;letter-spacing:.03em;line-height:1}
+.mnote{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-top:.32rem}
+.mlist{margin-top:.55rem;display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:.45rem;padding:.4rem 0;border-top:1px solid rgba(255,255,255,.06)}
+.item:first-child{border-top:0}
+.item .iname{flex:1 1 auto;font-size:.9rem;line-height:1.3;min-width:0}
+.item .iprice{font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#d9d6d1}
+.item .iprice i{font-style:normal;font-weight:600;font-size:.72em;color:var(--muted);margin-left:.12em}
+.addwrap{flex:0 0 auto;display:flex;align-items:center}
+.add{font-family:inherit;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+  background:rgba(218,15,16,.16);border:1px solid rgba(218,15,16,.45);border-radius:999px;padding:.36rem .66rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.add:hover{background:rgba(218,15,16,.34);border-color:var(--red)}
+.add:active{background:var(--red)}
+.step{display:none;align-items:center}
+.item.on .add{display:none}
+.item.on .step{display:flex}
+.item.on .iname{color:#fff}
+
+.rgrp{margin-bottom:.35rem}
+.rgrp-h{font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);
+  padding:.5rem 0 .3rem;border-bottom:1px solid var(--line-2)}
+.review-empty{font-size:.9rem;line-height:1.6;color:var(--muted);padding:.5rem 0}
+.review-empty a,.lede a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
+
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(130%);transition:transform .22s ease;
+  background:rgba(12,12,13,.97);border-top:1px solid var(--line-2);box-shadow:0 -16px 32px rgba(0,0,0,.55)}
+.cartbar.on{transform:none}
+.cartbar-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:.8rem;
+  padding:.6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom))}
+.cartbar-sum{flex:1 1 auto;display:flex;align-items:baseline;gap:.4rem;min-width:0}
+.cartbar-sum b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.5rem;line-height:1}
+.cartbar-sum i{font-style:normal;font-weight:700;font-size:.7rem;color:var(--muted)}
+.cartbar-sum span{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:.25rem;white-space:nowrap}
+.cartbar-btn{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--red);color:#fff;border-radius:11px;padding:.8rem 1.05rem}
+.cartbar-btn:hover{background:#a80b0c}
+body.has-cart{padding-bottom:86px}
+.more{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+
+
+/* ---------- grouped sizes: one row per item ---------- */
+.item.multi{align-items:flex-start}
+.item.multi .iname{flex:1 1 auto}
+.item .iprice{display:flex;flex-wrap:wrap;gap:.1rem .55rem;justify-content:flex-end;align-items:baseline}
+.item .iprice .sz{font-style:normal;font-weight:600;font-size:.72rem;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:0}
+.item .iprice b{font-weight:700;font-variant-numeric:tabular-nums}
+.item .iprice .u{font-style:normal;font-weight:600;font-size:.72em;color:var(--muted);margin:0}
+.ivar{display:inline-flex;align-items:baseline;gap:.22rem;white-space:nowrap}
+.pick.multi{flex-wrap:wrap;row-gap:.35rem}
+.pick.multi .pname{flex:1 0 100%;font-weight:600}
+.pick.multi .psizes{margin-left:0}
+.pick.multi .qty{margin-left:auto}
+.psizes{display:flex;flex-wrap:wrap;gap:.3rem}
+.psizes .sz{display:inline-flex;align-items:baseline;gap:.3rem;font:inherit;font-size:.76rem;font-weight:600;
+  color:var(--white);background:#0e0e10;border:1px solid var(--line-2);border-radius:999px;padding:.34rem .58rem;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.psizes .sz i{font-style:normal;font-weight:600;font-size:.9em;color:var(--muted);font-variant-numeric:tabular-nums}
+.psizes .sz:hover{border-color:var(--red)}
+.psizes .sz[aria-pressed="true"]{border-color:var(--red);background:rgba(218,15,16,.16)}
+.psizes .sz[aria-pressed="true"] i{color:var(--white)}
+.psizes .sz .qc{font-size:.68rem;font-weight:800;color:var(--red);display:none}
+.psizes .sz.has .qc{display:inline}
+
+/* ---------- motion ---------- */
+@keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes heroPhoto{from{opacity:.45}to{opacity:1}}
+.hero img{animation:heroPhoto 1.2s ease-out both}
+.hero .hero-in>*{animation:heroUp .8s cubic-bezier(.22,.61,.36,1) both}
+.hero h1{animation-delay:.07s}
+.hero .ask{animation-delay:.14s}
+.hero .hero-cta{animation-delay:.21s}
+.anim .reveal{opacity:0;transform:translateY(18px);transition:opacity .62s ease,transform .62s cubic-bezier(.22,.61,.36,1)}
+.anim .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .hero img,.hero .hero-in>*{animation:none!important}
+  .anim .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+</head>
+<body id="top">
+<header class="chrome">
+  <div class="bar">
+    <a href="index.html" aria-label="Sensei Sushi home"><img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450"></a>
+    <span class="tag">Have you had sushi today?</span>
+  </div>
+<nav class="cats" aria-label="Pages"><a href="index.html">Home</a><a href="order.html" aria-current="page">Order takeaway</a><a href="book.html">Book a table</a></nav>
+</header>
+<section class="hero slim">
+  <img src="assets/hero.jpg" alt="A bowl of noodles with shrimp at Sensei Sushi" width="820" height="1093" fetchpriority="high">
+  <div class="hero-in">
+    <span class="script">Takeaway</span>
+    <h1>Your Order</h1>
+    <p class="ask">Tap + on what you want, then send the order on WhatsApp.</p>
+  </div>
+</section>
+
+<main>
+
+  <section class="sec reveal" id="pick">
+    <div class="sec-head"><span class="script">Pick</span><h2>From the menu</h2></div>
+    <p class="lede">Every item with its price. The total follows you down the page. Prices in Egyptian pounds.</p>
+    <div class="mgrid">
+<article class="mcard reveal">
+<img src="assets/noodles.jpg" alt="Noodles with shrimp and sesame" loading="lazy" decoding="async">
+<div class="mbody"><h3>Noodles</h3>
+<div class="mlist">
+<div class="pick" data-id="i0"><span class="pname">Classic Shrimp</span><span class="pprice">260 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i0" data-d="-1" aria-label="One less for Classic Shrimp">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i0" data-d="1" aria-label="One more Classic Shrimp">+</button></span></div>
+<div class="pick" data-id="i1"><span class="pname">Classic Beef</span><span class="pprice">240 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i1" data-d="-1" aria-label="One less for Classic Beef">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i1" data-d="1" aria-label="One more Classic Beef">+</button></span></div>
+<div class="pick" data-id="i2"><span class="pname">Sweet & Sour Shrimp</span><span class="pprice">270 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i2" data-d="-1" aria-label="One less for Sweet & Sour Shrimp">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i2" data-d="1" aria-label="One more Sweet & Sour Shrimp">+</button></span></div>
+<div class="pick" data-id="i3"><span class="pname">Creamy Sesame Noodles</span><span class="pprice">240 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i3" data-d="-1" aria-label="One less for Creamy Sesame Noodles">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i3" data-d="1" aria-label="One more Creamy Sesame Noodles">+</button></span></div>
+<div class="pick" data-id="i4"><span class="pname">Beef Ramen</span><span class="pprice">250 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i4" data-d="-1" aria-label="One less for Beef Ramen">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i4" data-d="1" aria-label="One more Beef Ramen">+</button></span></div>
+</div></div></article>
+<article class="mcard sq reveal">
+<img src="assets/fried.jpg" alt="Fried sushi rolls with spicy mayo" loading="lazy" decoding="async">
+<div class="mbody"><h3>Fried Rolls</h3>
+<p class="mnote">5 pcs, or 10 pcs</p>
+<div class="mlist">
+<div class="pick multi" data-id="i5"><span class="pname">Spicy Lemon</span><span class="psizes" role="group" aria-label="Size for Spicy Lemon"><button type="button" class="sz" data-id="i5" data-v="0" aria-pressed="true">5 pcs<i>150</i><b class="qc"></b></button><button type="button" class="sz" data-id="i5" data-v="1" aria-pressed="false">10 pcs<i>280</i><b class="qc"></b></button></span><span class="qty"><button type="button" class="q" data-id="i5" data-d="-1" aria-label="One less for Spicy Lemon">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i5" data-d="1" aria-label="One more Spicy Lemon">+</button></span></div>
+<div class="pick multi" data-id="i6"><span class="pname">New Hot Roll</span><span class="psizes" role="group" aria-label="Size for New Hot Roll"><button type="button" class="sz" data-id="i6" data-v="0" aria-pressed="true">5 pcs<i>175</i><b class="qc"></b></button><button type="button" class="sz" data-id="i6" data-v="1" aria-pressed="false">10 pcs<i>330</i><b class="qc"></b></button></span><span class="qty"><button type="button" class="q" data-id="i6" data-d="-1" aria-label="One less for New Hot Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i6" data-d="1" aria-label="One more New Hot Roll">+</button></span></div>
+<div class="pick multi" data-id="i7"><span class="pname">Crispy Shrimp</span><span class="psizes" role="group" aria-label="Size for Crispy Shrimp"><button type="button" class="sz" data-id="i7" data-v="0" aria-pressed="true">5 pcs<i>125</i><b class="qc"></b></button><button type="button" class="sz" data-id="i7" data-v="1" aria-pressed="false">10 pcs<i>230</i><b class="qc"></b></button></span><span class="qty"><button type="button" class="q" data-id="i7" data-d="-1" aria-label="One less for Crispy Shrimp">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i7" data-d="1" aria-label="One more Crispy Shrimp">+</button></span></div>
+<div class="pick" data-id="i8"><span class="pname">Golden Lemon</span><span class="pprice"><i class="sz">5 pcs</i>175 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i8" data-d="-1" aria-label="One less for Golden Lemon">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i8" data-d="1" aria-label="One more Golden Lemon">+</button></span></div>
+<div class="pick" data-id="i9"><span class="pname">Creamy Lava</span><span class="pprice"><i class="sz">5 pcs</i>175 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i9" data-d="-1" aria-label="One less for Creamy Lava">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i9" data-d="1" aria-label="One more Creamy Lava">+</button></span></div>
+<div class="pick" data-id="i10"><span class="pname">Dragon Roll</span><span class="pprice"><i class="sz">5 pcs</i>125 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i10" data-d="-1" aria-label="One less for Dragon Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i10" data-d="1" aria-label="One more Dragon Roll">+</button></span></div>
+<div class="pick" data-id="i11"><span class="pname">Volcano</span><span class="pprice"><i class="sz">5 pcs</i>200 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i11" data-d="-1" aria-label="One less for Volcano">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i11" data-d="1" aria-label="One more Volcano">+</button></span></div>
+<div class="pick" data-id="i12"><span class="pname">Hot Dynamite</span><span class="pprice"><i class="sz">5 pcs</i>200 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i12" data-d="-1" aria-label="One less for Hot Dynamite">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i12" data-d="1" aria-label="One more Hot Dynamite">+</button></span></div>
+<div class="pick" data-id="i13"><span class="pname">Crispy Crab</span><span class="pprice"><i class="sz">5 pcs</i>175 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i13" data-d="-1" aria-label="One less for Crispy Crab">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i13" data-d="1" aria-label="One more Crispy Crab">+</button></span></div>
+</div></div></article>
+<article class="mcard reveal">
+<img src="assets/maki.jpg" alt="Maki rolls with salmon and avocado" loading="lazy" decoding="async">
+<div class="mbody"><h3>Maki Rolls</h3>
+<p class="mnote">5 pcs</p>
+<div class="mlist">
+<div class="pick" data-id="i14"><span class="pname">California</span><span class="pprice">125 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i14" data-d="-1" aria-label="One less for California">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i14" data-d="1" aria-label="One more California">+</button></span></div>
+<div class="pick" data-id="i15"><span class="pname">Crab Masago</span><span class="pprice">150 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i15" data-d="-1" aria-label="One less for Crab Masago">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i15" data-d="1" aria-label="One more Crab Masago">+</button></span></div>
+<div class="pick" data-id="i16"><span class="pname">New Philadelphia</span><span class="pprice">150 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i16" data-d="-1" aria-label="One less for New Philadelphia">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i16" data-d="1" aria-label="One more New Philadelphia">+</button></span></div>
+<div class="pick" data-id="i17"><span class="pname">Pinky G Roll</span><span class="pprice">200 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i17" data-d="-1" aria-label="One less for Pinky G Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i17" data-d="1" aria-label="One more Pinky G Roll">+</button></span></div>
+<div class="pick" data-id="i18"><span class="pname">Shrimp Paste</span><span class="pprice">175 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i18" data-d="-1" aria-label="One less for Shrimp Paste">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i18" data-d="1" aria-label="One more Shrimp Paste">+</button></span></div>
+<div class="pick" data-id="i19"><span class="pname">Alaska Roll</span><span class="pprice">125 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i19" data-d="-1" aria-label="One less for Alaska Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i19" data-d="1" aria-label="One more Alaska Roll">+</button></span></div>
+<div class="pick" data-id="i20"><span class="pname">Smoked Salmon Roll</span><span class="pprice">150 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i20" data-d="-1" aria-label="One less for Smoked Salmon Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i20" data-d="1" aria-label="One more Smoked Salmon Roll">+</button></span></div>
+<div class="pick" data-id="i21"><span class="pname">Merry Roll</span><span class="pprice">200 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i21" data-d="-1" aria-label="One less for Merry Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i21" data-d="1" aria-label="One more Merry Roll">+</button></span></div>
+<div class="pick" data-id="i22"><span class="pname">Philadelphia</span><span class="pprice">225 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i22" data-d="-1" aria-label="One less for Philadelphia">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i22" data-d="1" aria-label="One more Philadelphia">+</button></span></div>
+</div></div></article>
+<article class="mcard reveal">
+<img src="assets/hoso.jpg" alt="Hosomaki rolls on a black plate" loading="lazy" decoding="async">
+<div class="mbody"><h3>Hosomaki</h3>
+<p class="mnote">5 pcs</p>
+<div class="mlist">
+<div class="pick" data-id="i23"><span class="pname">Crab Maki</span><span class="pprice">120 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i23" data-d="-1" aria-label="One less for Crab Maki">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i23" data-d="1" aria-label="One more Crab Maki">+</button></span></div>
+<div class="pick" data-id="i24"><span class="pname">Shrimp Maki</span><span class="pprice">135 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i24" data-d="-1" aria-label="One less for Shrimp Maki">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i24" data-d="1" aria-label="One more Shrimp Maki">+</button></span></div>
+<div class="pick" data-id="i25"><span class="pname">Futomaki Roll</span><span class="pprice">150 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i25" data-d="-1" aria-label="One less for Futomaki Roll">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i25" data-d="1" aria-label="One more Futomaki Roll">+</button></span></div>
+</div></div></article>
+<article class="mcard reveal">
+<div class="mbody"><h3>Hand Rolls</h3>
+<div class="mlist">
+<div class="pick" data-id="i26"><span class="pname">Crab</span><span class="pprice">75 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i26" data-d="-1" aria-label="One less for Crab">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i26" data-d="1" aria-label="One more Crab">+</button></span></div>
+<div class="pick" data-id="i27"><span class="pname">Shrimp</span><span class="pprice">100 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i27" data-d="-1" aria-label="One less for Shrimp">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i27" data-d="1" aria-label="One more Shrimp">+</button></span></div>
+</div></div></article>
+<article class="mcard reveal">
+<img src="assets/nigiri.jpg" alt="Nigiri with salmon, crab and caviar" loading="lazy" decoding="async">
+<div class="mbody"><h3>Nigiri</h3>
+<div class="mlist">
+<div class="pick" data-id="i28"><span class="pname">Salmon Nigiri</span><span class="pprice">40 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i28" data-d="-1" aria-label="One less for Salmon Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i28" data-d="1" aria-label="One more Salmon Nigiri">+</button></span></div>
+<div class="pick" data-id="i29"><span class="pname">Salmon Mayo Nigiri</span><span class="pprice">40 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i29" data-d="-1" aria-label="One less for Salmon Mayo Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i29" data-d="1" aria-label="One more Salmon Mayo Nigiri">+</button></span></div>
+<div class="pick" data-id="i30"><span class="pname">Crab Nigiri</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i30" data-d="-1" aria-label="One less for Crab Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i30" data-d="1" aria-label="One more Crab Nigiri">+</button></span></div>
+<div class="pick" data-id="i31"><span class="pname">Red Caviar Nigiri</span><span class="pprice">35 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i31" data-d="-1" aria-label="One less for Red Caviar Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i31" data-d="1" aria-label="One more Red Caviar Nigiri">+</button></span></div>
+<div class="pick" data-id="i32"><span class="pname">Shrimp Nigiri</span><span class="pprice">35 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i32" data-d="-1" aria-label="One less for Shrimp Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i32" data-d="1" aria-label="One more Shrimp Nigiri">+</button></span></div>
+<div class="pick" data-id="i33"><span class="pname">Shrimp Tempura Nigiri</span><span class="pprice">35 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i33" data-d="-1" aria-label="One less for Shrimp Tempura Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i33" data-d="1" aria-label="One more Shrimp Tempura Nigiri">+</button></span></div>
+<div class="pick" data-id="i34"><span class="pname">Crab Tempura Nigiri</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i34" data-d="-1" aria-label="One less for Crab Tempura Nigiri">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i34" data-d="1" aria-label="One more Crab Tempura Nigiri">+</button></span></div>
+</div></div></article>
+<article class="mcard reveal">
+<div class="mbody"><h3>Combos</h3>
+<p class="mnote">Rolls, plus nigiri on top</p>
+<div class="mlist">
+<div class="pick multi" data-id="i35"><span class="pname">Combo</span><span class="psizes" role="group" aria-label="Size for Combo"><button type="button" class="sz" data-id="i35" data-v="0" aria-pressed="true">15 pcs<i>440</i><b class="qc"></b></button><button type="button" class="sz" data-id="i35" data-v="1" aria-pressed="false">25 pcs<i>750</i><b class="qc"></b></button><button type="button" class="sz" data-id="i35" data-v="2" aria-pressed="false">45 pcs<i>1,350</i><b class="qc"></b></button></span><span class="qty"><button type="button" class="q" data-id="i35" data-d="-1" aria-label="One less for Combo">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i35" data-d="1" aria-label="One more Combo">+</button></span></div>
+</div></div></article>
+<article class="mcard reveal">
+<img src="assets/sashimi.jpg" alt="Salmon sashimi with daikon and wasabi" loading="lazy" decoding="async">
+<div class="mbody"><h3>Sashimi</h3>
+<p class="mnote">Special item</p>
+<div class="mlist">
+<div class="pick" data-id="i36"><span class="pname">Salmon Sashimi</span><span class="pprice">180 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i36" data-d="-1" aria-label="One less for Salmon Sashimi">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i36" data-d="1" aria-label="One more Salmon Sashimi">+</button></span></div>
+</div></div></article>
+<article class="mcard reveal">
+<img src="assets/sides.jpg" alt="Shrimp tempura with sauces and pickled ginger" loading="lazy" decoding="async">
+<div class="mbody"><h3>Sides</h3>
+<p class="mnote">Sauces 30 LE each</p>
+<div class="mlist">
+<div class="pick" data-id="i37"><span class="pname">Crab Salad</span><span class="pprice">100 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i37" data-d="-1" aria-label="One less for Crab Salad">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i37" data-d="1" aria-label="One more Crab Salad">+</button></span></div>
+<div class="pick" data-id="i38"><span class="pname">Shrimp Salad</span><span class="pprice">100 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i38" data-d="-1" aria-label="One less for Shrimp Salad">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i38" data-d="1" aria-label="One more Shrimp Salad">+</button></span></div>
+<div class="pick" data-id="i39"><span class="pname">Shrimp Tempura</span><span class="pprice"><i class="sz">6 pcs</i>100 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i39" data-d="-1" aria-label="One less for Shrimp Tempura">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i39" data-d="1" aria-label="One more Shrimp Tempura">+</button></span></div>
+<div class="pick" data-id="i40"><span class="pname">Ginger</span><span class="pprice">25 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i40" data-d="-1" aria-label="One less for Ginger">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i40" data-d="1" aria-label="One more Ginger">+</button></span></div>
+<div class="pick" data-id="i41"><span class="pname">Wasabi</span><span class="pprice">25 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i41" data-d="-1" aria-label="One less for Wasabi">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i41" data-d="1" aria-label="One more Wasabi">+</button></span></div>
+<div class="pick" data-id="i42"><span class="pname">Masago</span><span class="pprice">50 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i42" data-d="-1" aria-label="One less for Masago">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i42" data-d="1" aria-label="One more Masago">+</button></span></div>
+<div class="pick" data-id="i43"><span class="pname">Sauce · Hot Mayo</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i43" data-d="-1" aria-label="One less for Sauce · Hot Mayo">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i43" data-d="1" aria-label="One more Sauce · Hot Mayo">+</button></span></div>
+<div class="pick" data-id="i44"><span class="pname">Sauce · Teriyaki</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i44" data-d="-1" aria-label="One less for Sauce · Teriyaki">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i44" data-d="1" aria-label="One more Sauce · Teriyaki">+</button></span></div>
+<div class="pick" data-id="i45"><span class="pname">Sauce · Sweet Chilli</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i45" data-d="-1" aria-label="One less for Sauce · Sweet Chilli">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i45" data-d="1" aria-label="One more Sauce · Sweet Chilli">+</button></span></div>
+<div class="pick" data-id="i46"><span class="pname">Sauce · Soya</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i46" data-d="-1" aria-label="One less for Sauce · Soya">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i46" data-d="1" aria-label="One more Sauce · Soya">+</button></span></div>
+<div class="pick" data-id="i47"><span class="pname">Sauce · Sriracha</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i47" data-d="-1" aria-label="One less for Sauce · Sriracha">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i47" data-d="1" aria-label="One more Sauce · Sriracha">+</button></span></div>
+</div></div></article>
+<article class="mcard reveal">
+<div class="mbody"><h3>Drinks</h3>
+<div class="mlist">
+<div class="pick" data-id="i48"><span class="pname">Water</span><span class="pprice">15 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i48" data-d="-1" aria-label="One less for Water">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i48" data-d="1" aria-label="One more Water">+</button></span></div>
+<div class="pick" data-id="i49"><span class="pname">V Cola</span><span class="pprice">25 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i49" data-d="-1" aria-label="One less for V Cola">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i49" data-d="1" aria-label="One more V Cola">+</button></span></div>
+<div class="pick" data-id="i50"><span class="pname">Blue Tea</span><span class="pprice">80 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i50" data-d="-1" aria-label="One less for Blue Tea">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i50" data-d="1" aria-label="One more Blue Tea">+</button></span></div>
+</div></div></article>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="details">
+    <div class="sec-head"><span class="script">Send</span><h2>Your details</h2></div>
+    <p class="lede">We reply on WhatsApp to confirm the order and the total.</p>
+    <div class="book">
+      <form id="orderform" novalidate>
+        <div class="grid">
+          <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+          <label class="full">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></label>
+          <label class="full">Address<textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, floor, area" required></textarea></label>
+          <label class="full">Note (optional)<textarea name="note" placeholder="Anything we should know"></textarea></label>
+        </div>
+        <div class="order-foot">
+          <p class="sum"><span id="osum">No items yet</span><b><span id="ototal">0</span><i>LE</i></b></p>
+          <button class="send" type="submit" id="osend" disabled>Send order</button>
+        </div>
+        <p class="hint">Your order goes straight to the restaurant. Nothing is charged on this site. No WhatsApp on this device? Call us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
+        <p class="sent" id="orderHint">If you do not get an order number, message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec more reveal">
+    <p class="lede">Want to see every roll and combo on its own page, with the photos at full size?</p>
+    <a class="mini-full" href="https://sheriffsalem.github.io/sensei-sushi-menu/">Full menu with photos &#8594;</a>
+  </section>
+
+</main>
+
+<div class="cartbar" id="cartbar">
+  <div class="cartbar-in">
+    <p class="cartbar-sum"><b id="cbtotal">0</b><i>LE</i><span id="cbcount">0 items</span></p>
+    <a class="cartbar-btn" href="#details">Your details</a>
+  </div>
+</div>
+
+<footer>
+  <div class="foot">
+    <img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450" loading="lazy">
+    <p class="thanks">Thank<span>You</span></p>
+    <p class="ask">Have you had sushi today? If not, scroll back to the top.</p>
+    <p class="fine">Sensei Sushi &middot; Takeaway &amp; Tables<br>All prices in Egyptian pounds (LE).</p>
+    <a class="top" href="#top">Back to top &#8593;</a>
+  </div>
+</footer>
+<script>
+(function(){
+  if(!document.documentElement.classList.contains('anim'))return;
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!els.length||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(en){
+    for(var i=0;i<en.length;i++){
+      if(!en[i].isIntersecting)continue;
+      var el=en[i].target, d=parseInt(el.getAttribute('data-d')||'0',10);
+      io.unobserve(el);
+      if(d)setTimeout(function(t){return function(){t.classList.add('in')}}(el),d);
+      else el.classList.add('in');
+    }
+  },{rootMargin:'0px 0px -5% 0px',threshold:0.05});
+  els.forEach(function(el){
+    var sibs=[].slice.call(el.parentNode.children), idx=sibs.indexOf(el);
+    if(idx>0)el.setAttribute('data-d',String(Math.min(idx,3)*70));
+    io.observe(el);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var NUM = '201094996401';
+  var ITEMS = [{"cat": "Noodles", "name": "Classic Shrimp", "variants": [[null, 260]], "id": "i0", "show_size": false}, {"cat": "Noodles", "name": "Classic Beef", "variants": [[null, 240]], "id": "i1", "show_size": false}, {"cat": "Noodles", "name": "Sweet & Sour Shrimp", "variants": [[null, 270]], "id": "i2", "show_size": false}, {"cat": "Noodles", "name": "Creamy Sesame Noodles", "variants": [[null, 240]], "id": "i3", "show_size": false}, {"cat": "Noodles", "name": "Beef Ramen", "variants": [[null, 250]], "id": "i4", "show_size": false}, {"cat": "Fried Rolls", "name": "Spicy Lemon", "variants": [["5 pcs", 150], ["10 pcs", 280]], "id": "i5", "show_size": true}, {"cat": "Fried Rolls", "name": "New Hot Roll", "variants": [["5 pcs", 175], ["10 pcs", 330]], "id": "i6", "show_size": true}, {"cat": "Fried Rolls", "name": "Crispy Shrimp", "variants": [["5 pcs", 125], ["10 pcs", 230]], "id": "i7", "show_size": true}, {"cat": "Fried Rolls", "name": "Golden Lemon", "variants": [["5 pcs", 175]], "id": "i8", "show_size": true}, {"cat": "Fried Rolls", "name": "Creamy Lava", "variants": [["5 pcs", 175]], "id": "i9", "show_size": true}, {"cat": "Fried Rolls", "name": "Dragon Roll", "variants": [["5 pcs", 125]], "id": "i10", "show_size": true}, {"cat": "Fried Rolls", "name": "Volcano", "variants": [["5 pcs", 200]], "id": "i11", "show_size": true}, {"cat": "Fried Rolls", "name": "Hot Dynamite", "variants": [["5 pcs", 200]], "id": "i12", "show_size": true}, {"cat": "Fried Rolls", "name": "Crispy Crab", "variants": [["5 pcs", 175]], "id": "i13", "show_size": true}, {"cat": "Maki Rolls", "name": "California", "variants": [["5 pcs", 125]], "id": "i14", "show_size": false}, {"cat": "Maki Rolls", "name": "Crab Masago", "variants": [["5 pcs", 150]], "id": "i15", "show_size": false}, {"cat": "Maki Rolls", "name": "New Philadelphia", "variants": [["5 pcs", 150]], "id": "i16", "show_size": false}, {"cat": "Maki Rolls", "name": "Pinky G Roll", "variants": [["5 pcs", 200]], "id": "i17", "show_size": false}, {"cat": "Maki Rolls", "name": "Shrimp Paste", "variants": [["5 pcs", 175]], "id": "i18", "show_size": false}, {"cat": "Maki Rolls", "name": "Alaska Roll", "variants": [["5 pcs", 125]], "id": "i19", "show_size": false}, {"cat": "Maki Rolls", "name": "Smoked Salmon Roll", "variants": [["5 pcs", 150]], "id": "i20", "show_size": false}, {"cat": "Maki Rolls", "name": "Merry Roll", "variants": [["5 pcs", 200]], "id": "i21", "show_size": false}, {"cat": "Maki Rolls", "name": "Philadelphia", "variants": [["5 pcs", 225]], "id": "i22", "show_size": false}, {"cat": "Hosomaki", "name": "Crab Maki", "variants": [["5 pcs", 120]], "id": "i23", "show_size": false}, {"cat": "Hosomaki", "name": "Shrimp Maki", "variants": [["5 pcs", 135]], "id": "i24", "show_size": false}, {"cat": "Hosomaki", "name": "Futomaki Roll", "variants": [["5 pcs", 150]], "id": "i25", "show_size": false}, {"cat": "Hand Rolls", "name": "Crab", "variants": [[null, 75]], "id": "i26", "show_size": false}, {"cat": "Hand Rolls", "name": "Shrimp", "variants": [[null, 100]], "id": "i27", "show_size": false}, {"cat": "Nigiri", "name": "Salmon Nigiri", "variants": [[null, 40]], "id": "i28", "show_size": false}, {"cat": "Nigiri", "name": "Salmon Mayo Nigiri", "variants": [[null, 40]], "id": "i29", "show_size": false}, {"cat": "Nigiri", "name": "Crab Nigiri", "variants": [[null, 30]], "id": "i30", "show_size": false}, {"cat": "Nigiri", "name": "Red Caviar Nigiri", "variants": [[null, 35]], "id": "i31", "show_size": false}, {"cat": "Nigiri", "name": "Shrimp Nigiri", "variants": [[null, 35]], "id": "i32", "show_size": false}, {"cat": "Nigiri", "name": "Shrimp Tempura Nigiri", "variants": [[null, 35]], "id": "i33", "show_size": false}, {"cat": "Nigiri", "name": "Crab Tempura Nigiri", "variants": [[null, 30]], "id": "i34", "show_size": false}, {"cat": "Combos", "name": "Combo", "variants": [["15 pcs", 440], ["25 pcs", 750], ["45 pcs", 1350]], "id": "i35", "show_size": true}, {"cat": "Sashimi", "name": "Salmon Sashimi", "variants": [[null, 180]], "id": "i36", "show_size": false}, {"cat": "Sides", "name": "Crab Salad", "variants": [[null, 100]], "id": "i37", "show_size": false}, {"cat": "Sides", "name": "Shrimp Salad", "variants": [[null, 100]], "id": "i38", "show_size": false}, {"cat": "Sides", "name": "Shrimp Tempura", "variants": [["6 pcs", 100]], "id": "i39", "show_size": true}, {"cat": "Sides", "name": "Ginger", "variants": [[null, 25]], "id": "i40", "show_size": false}, {"cat": "Sides", "name": "Wasabi", "variants": [[null, 25]], "id": "i41", "show_size": false}, {"cat": "Sides", "name": "Masago", "variants": [[null, 50]], "id": "i42", "show_size": false}, {"cat": "Sides", "name": "Sauce \u00b7 Hot Mayo", "variants": [[null, 30]], "id": "i43", "show_size": false}, {"cat": "Sides", "name": "Sauce \u00b7 Teriyaki", "variants": [[null, 30]], "id": "i44", "show_size": false}, {"cat": "Sides", "name": "Sauce \u00b7 Sweet Chilli", "variants": [[null, 30]], "id": "i45", "show_size": false}, {"cat": "Sides", "name": "Sauce \u00b7 Soya", "variants": [[null, 30]], "id": "i46", "show_size": false}, {"cat": "Sides", "name": "Sauce \u00b7 Sriracha", "variants": [[null, 30]], "id": "i47", "show_size": false}, {"cat": "Drinks", "name": "Water", "variants": [[null, 15]], "id": "i48", "show_size": false}, {"cat": "Drinks", "name": "V Cola", "variants": [[null, 25]], "id": "i49", "show_size": false}, {"cat": "Drinks", "name": "Blue Tea", "variants": [[null, 80]], "id": "i50", "show_size": false}];
+  var MAP = {};
+  ITEMS.forEach(function(r){ MAP[r.id] = r; r.sel = 0; r.qty = r.variants.map(function(){ return 0; }); });
+
+  function fmt(n){ return n.toLocaleString('en-US'); }
+
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.pick'));
+  var cartbar = document.getElementById('cartbar');
+
+  function anyQty(rec){ return rec.qty.some(function(n){ return n > 0; }); }
+
+  function render(){
+    var count = 0, total = 0;
+    ITEMS.forEach(function(r){
+      r.qty.forEach(function(n, k){ if (n > 0){ count += n; total += n * r.variants[k][1]; } });
+    });
+    rows.forEach(function(row){
+      var rec = MAP[row.getAttribute('data-id')];
+      if (!rec) return;
+      row.classList.toggle('on', anyQty(rec));
+      row.querySelector('.qn').textContent = rec.qty[rec.sel];
+      Array.prototype.forEach.call(row.querySelectorAll('.psizes .sz'), function(btn){
+        var k = Number(btn.getAttribute('data-v'));
+        btn.setAttribute('aria-pressed', k === rec.sel ? 'true' : 'false');
+        btn.classList.toggle('has', rec.qty[k] > 0);
+        var badge = btn.querySelector('.qc');
+        if (badge) badge.textContent = rec.qty[k] > 0 ? ('x' + rec.qty[k]) : '';
+      });
+    });
+    var txt = count ? (count + (count === 1 ? ' item' : ' items')) : 'No items yet';
+    document.getElementById('osum').textContent = txt;
+    document.getElementById('ototal').textContent = fmt(total);
+    document.getElementById('osend').disabled = count === 0;
+    document.getElementById('cbcount').textContent = txt;
+    document.getElementById('cbtotal').textContent = fmt(total);
+    document.body.classList.toggle('has-cart', count > 0);
+    if (count && !inDetails) cartbar.classList.add('on'); else cartbar.classList.remove('on');
+  }
+
+  function bump(id, d){
+    var rec = MAP[id];
+    if (!rec) return;
+    rec.qty[rec.sel] = Math.max(0, Math.min(99, rec.qty[rec.sel] + d));
+    render();
+  }
+
+  document.addEventListener('click', function(e){
+    var sz = e.target.closest('.psizes .sz');
+    if (sz){
+      e.preventDefault();
+      var rec = MAP[sz.getAttribute('data-id')];
+      if (rec){ rec.sel = Number(sz.getAttribute('data-v')); render(); }
+      return;
+    }
+    var q = e.target.closest('.q');
+    if (q){ e.preventDefault(); bump(q.getAttribute('data-id'), Number(q.getAttribute('data-d'))); }
+  });
+
+  var detailsSec = document.getElementById('details');
+  var inDetails = false;
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      inDetails = es[0].isIntersecting;
+      if (inDetails) cartbar.classList.remove('on');
+      else if (document.body.classList.contains('has-cart')) cartbar.classList.add('on');
+    }, {threshold:0}).observe(detailsSec);
+  }
+
+  render();
+
+  var oform = document.getElementById('orderform');
+  oform.addEventListener('submit', function(e){
+    e.preventDefault();
+    var picked = [];
+    ITEMS.forEach(function(r){
+      r.qty.forEach(function(n, k){ if (n > 0) picked.push({rec:r, k:k, n:n}); });
+    });
+    if (!picked.length) return;
+    if (!oform.reportValidity()) return;
+
+    var name  = oform.elements.name.value.trim();
+    var phone = oform.elements.phone.value.trim();
+    var addr  = oform.elements.address.value.replace(/\s*\n\s*/g, ', ').trim();
+    var note  = oform.elements.note.value.trim();
+    var total = 0;
+    var lines = picked.map(function(p){
+      var size = p.rec.variants[p.k][0];
+      var price = p.rec.variants[p.k][1];
+      var line = p.n * price;
+      total += line;
+      var label = size ? (p.rec.name + ' · ' + size) : p.rec.name;
+      return p.n + 'x ' + label + ' - ' + fmt(line) + ' LE';
+    });
+
+    var msg = 'Takeaway order - Sensei Sushi\n'
+      + 'Name: ' + name + '\n'
+      + 'Phone: ' + phone + '\n'
+      + 'Address: ' + addr + '\n'
+      + 'Order:\n' + lines.join('\n') + '\n'
+      + 'Total: ' + fmt(total) + ' LE\n'
+      + (note ? ('Note: ' + note + '\n') : '')
+      + '\nSent from the order page.';
+
+    document.getElementById('orderHint').classList.add('on');
+    window.location.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
+  });
+})();
+</script>
+
+<script src="connect-order.js" defer></script>
+</body>
+</html>
