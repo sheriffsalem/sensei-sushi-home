@@ -78,8 +78,8 @@
       if (done) return;
       done = true;
       sending = false;
-      show('الاتصال بطيء. لو مظهرش تأكيد، ابعت الطلب على واتساب من الزرار اللي تحت.');
-    }, 12000);
+      show('الطلب بيتبعت ببطء. لو مظهرش تأكيد، <a href="https://wa.me/' + WA + '" style="color:#fff">ابعت الطلب على واتساب من هنا</a>.');
+    }, 20000);
 
     fetch(API + '/api/order', {
       method: 'POST',
@@ -91,7 +91,7 @@
       clearTimeout(timer);
       if (r && r.ok) {
         show('تم استلام طلبك <b>#' + r.code + '</b><br>الإجمالي: <b>' + r.total + ' LE</b><br>هنكلمك على الرقم ده لتأكيد الطلب.');
-        form.reset && form.reset();
+        if (btn) { btn.disabled = false; btn.textContent = 'تم الإرسال'; }
       } else {
         sending = false;
         if (btn) { btn.disabled = false; btn.textContent = 'Send order'; }
