@@ -72,7 +72,7 @@ ul{list-style:none;padding:0}
   transition:color .15s,border-color .15s,background .15s;white-space:nowrap;
 }
 .cats a:hover{color:var(--white);border-color:var(--line-2)}
-.cats a[aria-current="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.cats a[aria-current="page"],.cats a[aria-current="true"]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;box-shadow:0 2px 10px rgba(218,15,16,.45)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:clamp(420px,74vh,660px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
@@ -353,10 +353,10 @@ body.has-cart{padding-bottom:86px}
 <body id="top">
 <header class="chrome">
   <div class="bar">
-    <a href="index.html" aria-label="Sensei Sushi home"><img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450"></a>
+    <a href="index.html?v=8" aria-label="Sensei Sushi home"><img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450"></a>
     <span class="tag">Have you had sushi today?</span>
   </div>
-<nav class="cats" aria-label="Pages"><a href="index.html">Home</a><a href="order.html">Order takeaway</a><a href="book.html" aria-current="page">Book a table</a></nav>
+<nav class="cats" aria-label="Pages"><a href="index.html?v=8">Home</a><a href="order.html?v=8">Order takeaway</a><a href="book.html?v=8" aria-current="page">Book a table</a></nav>
 </header>
 <section class="hero slim">
   <img src="assets/hero.jpg" alt="A bowl of noodles with shrimp at Sensei Sushi" width="820" height="1093" fetchpriority="high">
@@ -397,8 +397,8 @@ body.has-cart{padding-bottom:86px}
   <section class="sec more reveal">
     <p class="lede">Hungry already? The full menu with prices is one tap away.</p>
     <div class="page-cta">
-      <a class="cue cue-alt" href="order.html"><span>&#43;</span> Order takeaway</a>
-      <a class="cue" href="index.html"><span>&#8594;</span> See the menu</a>
+      <a class="cue cue-alt" href="order.html?v=8"><span>&#43;</span> Order takeaway</a>
+      <a class="cue" href="index.html?v=8"><span>&#8594;</span> See the menu</a>
     </div>
   </section>
 
