@@ -128,7 +128,6 @@
         sending = false;
         fail(r);
         if (btn) { btn.disabled = false; btn.textContent = 'Request a table'; }
-        fallbackWhatsApp();
       }
     }).catch(function () {
       if (done) return;

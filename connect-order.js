@@ -150,7 +150,6 @@
         sending = false;
         fail(r);
         if (btn) { btn.disabled = false; btn.textContent = 'Send order'; }
-        fallbackWhatsApp();
       }
     }).catch(function () {
       if (done) return;
