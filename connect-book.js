@@ -64,7 +64,9 @@
       if (done) return;
       done = true; clearTimeout(timer);
       if (r && r.ok) {
-        show('تم استلام طلب الحجز <b>#' + r.code + '</b><br>' + payload.party + ' أفراد - ' + payload.date + ' الساعة ' + payload.time + '<br>هنكلمك لتأكيد الحجز.');
+        var blink = r.track ? ('<div style="margin-top:12px"><a href="' + r.track + '" style="display:inline-block;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:10px">تابع حالة الحجز</a></div>') : '';
+        show('تم استلام طلب الحجز <b>#' + r.code + '</b><br>' + payload.party + ' أفراد - ' + payload.date + ' الساعة ' + payload.time +
+          '<br>هنأكدلك الحجز في أقرب وقت، ومش محتاج تكلم حد. الصفحة دي بتتحدث لوحدها أول ما الحجز يتأكد.' + blink);
       } else {
         sending = false;
         if (btn) { btn.disabled = false; btn.textContent = 'Request a table'; }

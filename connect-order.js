@@ -92,7 +92,9 @@
       done = true;
       clearTimeout(timer);
       if (r && r.ok) {
-        show('تم استلام طلبك <b>#' + r.code + '</b><br>الإجمالي: <b>' + r.total + ' LE</b><br>هنكلمك على الرقم ده لتأكيد الطلب.');
+        var link = r.track ? ('<div style="margin-top:12px"><a href="' + r.track + '" style="display:inline-block;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:10px">تابع حالة طلبك</a></div>') : '';
+        show('تم استلام طلبك <b>#' + r.code + '</b><br>الإجمالي: <b>' + r.total + ' LE</b><br>طلبك <b>مؤكد</b> وهنبدأ نجهزه على طول. مش محتاج تعمل أي حاجة.' + link +
+          '<div style="margin-top:8px;font-size:.85rem;color:#9c9a96">اللينك ده بيفتح صفحة الحالة، وتقدر ترجعله في أي وقت تشوف فيه الطلب وصل لفين.</div>');
         if (btn) { btn.disabled = false; btn.textContent = 'تم الإرسال'; }
       } else {
         sending = false;
