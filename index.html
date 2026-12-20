@@ -269,6 +269,9 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 @media(min-width:1000px){.mgrid{grid-template-columns:repeat(3,1fr)}}
 .mcard{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .mcard>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 45%;background:var(--ink-3)}
+.mcard.noimg::before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--red),rgba(218,15,16,.08))}
+.mcard.noimg .mbody{padding-top:1.05rem}
+.mcard.noimg{align-self:start}
 .mbody{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;flex:1 1 auto}
 .mcard h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.22rem;letter-spacing:.03em;line-height:1}
 .mnote{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-top:.32rem}
@@ -475,8 +478,7 @@ body.has-cart{padding-bottom:86px}
 <div class="item"><span class="iname">Sauce · Soya</span><span class="iprice"><b>30</b><i class="u">LE</i></span></div>
 <div class="item"><span class="iname">Sauce · Sriracha</span><span class="iprice"><b>30</b><i class="u">LE</i></span></div>
 </div></div></article>
-<article class="mcard reveal">
-<img src="assets/drinks.jpg" alt="Iced blue tea, a cola can and a bottle of water" loading="lazy" decoding="async">
+<article class="mcard noimg reveal">
 <div class="mbody"><h3>Drinks</h3>
 <div class="mlist">
 <div class="item"><span class="iname">Water</span><span class="iprice"><b>15</b><i class="u">LE</i></span></div>
