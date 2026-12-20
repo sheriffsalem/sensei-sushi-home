@@ -5,6 +5,8 @@
   var form = document.getElementById('orderform');
   if (!form) return;
   var sending = false;
+  var sbtn = form.querySelector('button[type=submit], .send');
+  if (sbtn && /whatsapp/i.test(sbtn.textContent)) sbtn.textContent = 'Send order';
 
   function collect() {
     var items = [];
