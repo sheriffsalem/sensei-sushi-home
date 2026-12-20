@@ -72,7 +72,7 @@ ul{list-style:none;padding:0}
   transition:color .15s,border-color .15s,background .15s;white-space:nowrap;
 }
 .cats a:hover{color:var(--white);border-color:var(--line-2)}
-.cats a[aria-current="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.cats a[aria-current="page"],.cats a[aria-current="true"]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;box-shadow:0 2px 10px rgba(218,15,16,.45)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:clamp(420px,74vh,660px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
@@ -278,7 +278,6 @@ footer{margin-top:clamp(3rem,9vw,5rem);border-top:1px solid var(--line);backgrou
 @media(min-width:1000px){.mgrid{grid-template-columns:repeat(3,1fr)}}
 .mcard{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .mcard>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 45%;background:var(--ink-3)}
-.mcard.sq>img{aspect-ratio:1/1;object-position:center}
 .mbody{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;flex:1 1 auto}
 .mcard h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.22rem;letter-spacing:.03em;line-height:1}
 .mnote{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-top:.32rem}
@@ -362,10 +361,10 @@ body.has-cart{padding-bottom:86px}
 <body id="top">
 <header class="chrome">
   <div class="bar">
-    <a href="index.html" aria-label="Sensei Sushi home"><img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450"></a>
+    <a href="index.html?v=8" aria-label="Sensei Sushi home"><img src="assets/logo.png" alt="Sensei Sushi" width="900" height="450"></a>
     <span class="tag">Have you had sushi today?</span>
   </div>
-<nav class="cats" aria-label="Pages"><a href="index.html">Home</a><a href="order.html" aria-current="page">Order takeaway</a><a href="book.html">Book a table</a></nav>
+<nav class="cats" aria-label="Pages"><a href="index.html?v=8">Home</a><a href="order.html?v=8" aria-current="page">Order takeaway</a><a href="book.html?v=8">Book a table</a></nav>
 </header>
 <section class="hero slim">
   <img src="assets/hero.jpg" alt="A bowl of noodles with shrimp at Sensei Sushi" width="820" height="1093" fetchpriority="high">
@@ -392,7 +391,7 @@ body.has-cart{padding-bottom:86px}
 <div class="pick" data-id="i3"><span class="pname">Creamy Sesame Noodles</span><span class="pprice">240 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i3" data-d="-1" aria-label="One less for Creamy Sesame Noodles">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i3" data-d="1" aria-label="One more Creamy Sesame Noodles">+</button></span></div>
 <div class="pick" data-id="i4"><span class="pname">Beef Ramen</span><span class="pprice">250 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i4" data-d="-1" aria-label="One less for Beef Ramen">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i4" data-d="1" aria-label="One more Beef Ramen">+</button></span></div>
 </div></div></article>
-<article class="mcard sq reveal">
+<article class="mcard reveal">
 <img src="assets/fried.jpg" alt="Fried sushi rolls with spicy mayo" loading="lazy" decoding="async">
 <div class="mbody"><h3>Fried Rolls</h3>
 <p class="mnote">5 pcs, or 10 pcs</p>
@@ -482,6 +481,7 @@ body.has-cart{padding-bottom:86px}
 <div class="pick" data-id="i47"><span class="pname">Sauce · Sriracha</span><span class="pprice">30 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i47" data-d="-1" aria-label="One less for Sauce · Sriracha">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i47" data-d="1" aria-label="One more Sauce · Sriracha">+</button></span></div>
 </div></div></article>
 <article class="mcard reveal">
+<img src="assets/drinks.jpg" alt="Iced blue tea, a cola can and a bottle of water" loading="lazy" decoding="async">
 <div class="mbody"><h3>Drinks</h3>
 <div class="mlist">
 <div class="pick" data-id="i48"><span class="pname">Water</span><span class="pprice">15 <i>LE</i></span><span class="qty"><button type="button" class="q" data-id="i48" data-d="-1" aria-label="One less for Water">&#8722;</button><b class="qn">0</b><button type="button" class="q" data-id="i48" data-d="1" aria-label="One more Water">+</button></span></div>
