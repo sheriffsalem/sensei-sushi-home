@@ -6,6 +6,24 @@
   if (!form) return;
   var sending = false;
 
+  function prettyDate(ymd) {
+    try {
+      var p = String(ymd || '').split('-');
+      if (p.length !== 3) return String(ymd || '');
+      var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10), 12));
+      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    } catch (e) { return String(ymd || ''); }
+  }
+
+  function prettyTime(t) {
+    var m = String(t || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return String(t || '');
+    var h = parseInt(m[1], 10);
+    var ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (h === 0) h = 12;
+    return h + ':' + m[2] + ' ' + ap;
+  }
+
   function fallbackWhatsApp() {
     var name = form.elements.name.value.trim();
     var party = form.elements.party.value;
@@ -47,13 +65,13 @@
 
     sending = true;
     var btn = form.querySelector('button[type=submit], .send');
-    if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
 
     var done = false;
     var timer = setTimeout(function () {
       if (done) return;
       done = true; sending = false;
-      show('الاتصال بطيء. لو مظهرش تأكيد، ابعت الحجز على واتساب من الزرار اللي تحت.');
+      show('This is taking longer than usual. If no confirmation appears, send your booking on WhatsApp from the button below.');
     }, 12000);
 
     fetch(API + '/api/booking', {
@@ -64,10 +82,15 @@
       if (done) return;
       done = true; clearTimeout(timer);
       if (r && r.ok) {
-        var blink = r.track ? ('<div style="margin-top:12px"><a href="' + r.track + '" style="display:inline-block;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:10px">تابع حالة الحجز</a></div>') : '';
-        show('تم استلام طلب الحجز <b>#' + r.code + '</b><br>' + payload.party + ' أفراد - ' + payload.date + ' الساعة ' + payload.time +
-          '<br>هنأكدلك الحجز في أقرب وقت، ومش محتاج تكلم حد. الصفحة دي بتتحدث لوحدها أول ما الحجز يتأكد.' + blink);
-        if (btn) { btn.disabled = false; btn.textContent = 'تم الإرسال'; }
+        var blink = r.track ? ('<a href="' + r.track + '" style="display:block;text-align:center;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;padding:14px;border-radius:12px;margin-top:14px">Track your booking</a>') : '';
+        show('<div style="font-size:1.02rem;font-weight:800;margin-bottom:8px">Table request received</div>' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #2a2a2e"><span style="color:#9c9a96">Booking number</span><b>#' + r.code + '</b></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #2a2a2e"><span style="color:#9c9a96">Guests</span><b>' + payload.party + '</b></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #2a2a2e"><span style="color:#9c9a96">Date</span><b>' + prettyDate(payload.date) + '</b></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0"><span style="color:#9c9a96">Time</span><b>' + prettyTime(payload.time) + '</b></div>' +
+          '<p style="margin:12px 0 0">We will confirm your table shortly, no need to call. This page updates itself the moment your table is confirmed.</p>' + blink +
+          '<div style="margin-top:10px;font-size:.85rem;color:#9c9a96">That link opens your booking status page. Keep it and come back any time.</div>');
+        if (btn) { btn.disabled = false; btn.textContent = 'Request sent'; }
       } else {
         sending = false;
         if (btn) { btn.disabled = false; btn.textContent = 'Request a table'; }

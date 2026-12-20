@@ -73,14 +73,14 @@
 
     sending = true;
     var btn = form.querySelector('button[type=submit], .send');
-    if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
 
     var done = false;
     var timer = setTimeout(function () {
       if (done) return;
       done = true;
       sending = false;
-      show('الطلب بيتبعت ببطء. لو مظهرش تأكيد، <a href="https://wa.me/' + WA + '" style="color:#fff">ابعت الطلب على واتساب من هنا</a>.');
+      show('This is taking longer than usual. If no confirmation appears, <a href="https://wa.me/' + WA + '" style="color:#fff">send your order on WhatsApp</a>.');
     }, 20000);
 
     fetch(API + '/api/order', {
@@ -92,10 +92,14 @@
       done = true;
       clearTimeout(timer);
       if (r && r.ok) {
-        var link = r.track ? ('<div style="margin-top:12px"><a href="' + r.track + '" style="display:inline-block;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:10px">تابع حالة طلبك</a></div>') : '';
-        show('تم استلام طلبك <b>#' + r.code + '</b><br>الإجمالي: <b>' + r.total + ' LE</b><br>طلبك <b>مؤكد</b> وهنبدأ نجهزه على طول. مش محتاج تعمل أي حاجة.' + link +
-          '<div style="margin-top:8px;font-size:.85rem;color:#9c9a96">اللينك ده بيفتح صفحة الحالة، وتقدر ترجعله في أي وقت تشوف فيه الطلب وصل لفين.</div>');
-        if (btn) { btn.disabled = false; btn.textContent = 'تم الإرسال'; }
+        var link = r.track ? ('<a href="' + r.track + '" style="display:block;text-align:center;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;padding:14px;border-radius:12px;margin-top:14px">Track your order</a>') : '';
+        show('<div style="font-size:1.02rem;font-weight:800;margin-bottom:8px">Order received</div>' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #2a2a2e"><span style="color:#9c9a96">Order number</span><b>#' + r.code + '</b></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #2a2a2e"><span style="color:#9c9a96">Total</span><b>' + r.total + ' LE</b></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0"><span style="color:#9c9a96">Status</span><b style="color:#1f9d55">Confirmed</b></div>' +
+          '<p style="margin:12px 0 0">Your order is confirmed and we are preparing it now. Nothing else you need to do.</p>' + link +
+          '<div style="margin-top:10px;font-size:.85rem;color:#9c9a96">That link opens your order status page. Keep it and come back any time to see where your order is.</div>');
+        if (btn) { btn.disabled = false; btn.textContent = 'Order sent'; }
       } else {
         sending = false;
         if (btn) { btn.disabled = false; btn.textContent = 'Send order'; }
