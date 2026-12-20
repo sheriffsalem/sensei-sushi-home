@@ -160,7 +160,6 @@
     });
   }, true);
 })();
-
 /* Keep the last order visible after a refresh (localStorage) */
 (function () {
   var API = 'https://sensei-sushi-api.sherifebrahim662.workers.dev';
@@ -181,8 +180,30 @@
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
 
+  // the job is over: cancelled (by anyone) or delivered
+  function finished(s) {
+    if (KIND === 'order') return s === 'cancelled' || s === 'done';
+    return s === 'cancelled';
+  }
+  // a booking card goes away two hours after the table time
+  function over(o) {
+    if (KIND !== 'booking' || !o || !o.date || !o.time) return false;
+    var m = String(o.time).match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return false;
+    var hh = m[1].length < 2 ? ('0' + m[1]) : m[1];
+    var t = Date.parse(o.date + 'T' + hh + ':' + m[2] + ':00+02:00');
+    if (isNaN(t)) return false;
+    return Date.now() > (t + 2 * 3600 * 1000);
+  }
+  function drop() {
+    var b = document.getElementById('lastCard');
+    if (b && b.parentNode) b.parentNode.removeChild(b);
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+
   function render(o) {
     if (!o || !o.code) return;
+    if (finished(o.status) || over(o)) { drop(); return; }
     var box = document.getElementById('lastCard');
     if (!box) {
       box = document.createElement('div');
@@ -199,19 +220,25 @@
       rows += row('Status', '<span id="lastStatus">' + st(o.status) + '</span>', true);
     } else {
       rows += row('Guests', esc(o.party));
-      rows += row('Date', esc(o.date));
-      rows += row('Time', esc(o.time));
+      rows += row('Date', esc(fdate(o.date)));
+      rows += row('Time', esc(ftime(o.time)));
       rows += row('Status', '<span id="lastStatus">' + st(o.status) + '</span>', true);
     }
     var label = KIND === 'order' ? 'Track your order' : 'Track your booking';
     var title = KIND === 'order' ? 'Your last order #' : 'Your last booking #';
     var btn = o.track ? ('<a href="' + esc(o.track) + '" style="display:block;text-align:center;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;padding:13px;border-radius:12px;margin-top:12px">' + label + '</a>') : '';
-    box.innerHTML = '<div style="font-weight:800;font-size:1.02rem;margin-bottom:6px">' + title + esc(o.code) + '</div>' + rows + btn +
+    box.innerHTML = '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
+        '<div style="font-weight:800;font-size:1.02rem;margin-bottom:6px">' + title + esc(o.code) + '</div>' +
+        '<button type="button" id="lastHide" aria-label="Hide" title="Hide" style="background:transparent;border:0;color:#9c9a96;font-size:1.5rem;line-height:1;padding:0 4px;margin:-4px -4px 0 0;cursor:pointer">&times;</button>' +
+      '</div>' + rows + btn +
       '<div style="margin-top:8px;font-size:.82rem;color:#9c9a96">Placed ' + when(o.at) + '. This stays here until you ' + (KIND === 'order' ? 'place a new order' : 'book another table') + '.</div>';
+    var hb = document.getElementById('lastHide');
+    if (hb) hb.onclick = function () { drop(); };
     var t = tk(o.track);
     if (t) {
       fetch(API + '/api/track?t=' + encodeURIComponent(t), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
         if (!d || !d.ok) return;
+        if (finished(d.status) || over(o)) { drop(); return; }
         var s = document.getElementById('lastStatus');
         if (s) s.textContent = st(d.status);
         if (o.status !== d.status) { o.status = d.status; save(o); }
