@@ -104,7 +104,7 @@
           return '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0' + (last ? '' : ';border-bottom:1px dotted #2a2a2e') + '"><span style="color:#9c9a96">' + k + '</span><b>' + v + '</b></div>';
         };
         var link = r.track ? ('<a href="' + r.track + '" style="display:block;text-align:center;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;padding:14px;border-radius:12px;margin-top:14px">Track your order</a>') : '';
-        var feeNote = pick ? '' : '<div style="margin-top:9px;padding-top:9px;border-top:1px dotted #2a2a2e;font-size:.86rem;color:#9c9a96">The delivery fee is set by the delivery rep and paid with the delivery.</div>';
+        var feeNote = pick ? '' : '<div style="margin-top:12px;padding:11px 12px;border:1px solid rgba(218,15,16,.55);border-left:4px solid #da0f10;border-radius:11px;background:rgba(218,15,16,.14);font-size:.92rem;font-weight:700;line-height:1.5;color:#f4f2ee">The delivery fee is set by the delivery rep and paid with the delivery.</div>';
         show('<div style="font-size:1.02rem;font-weight:800;margin-bottom:8px">Order received</div>' +
           row('Order number', '#' + r.code) +
           row('Order type', pick ? 'Pickup' : 'Delivery') +
@@ -128,3 +128,4 @@
     });
   }, true);
 })();
+
