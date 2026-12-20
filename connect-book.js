@@ -72,6 +72,7 @@
       if (done) return;
       done = true; sending = false;
       show('This is taking longer than usual. If no confirmation appears, send your booking on WhatsApp from the button below.');
+      if (btn) { btn.disabled = false; btn.textContent = 'Request a table'; }
     }, 12000);
 
     fetch(API + '/api/booking', {
