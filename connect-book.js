@@ -158,6 +158,23 @@
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
 
+
+  function fdate(ymd) {
+    try {
+      var p = String(ymd || '').split('-');
+      if (p.length !== 3) return String(ymd || '');
+      var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10), 12));
+      return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    } catch (e) { return String(ymd || ''); }
+  }
+  function ftime(t) {
+    var m = String(t || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return String(t || '');
+    var h = parseInt(m[1], 10), ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (h === 0) h = 12;
+    return h + ':' + m[2] + ' ' + ap;
+  }
+
   function render(o) {
     if (!o || !o.code) return;
     var box = document.getElementById('lastCard');
@@ -176,8 +193,8 @@
       rows += row('Status', '<span id="lastStatus">' + st(o.status) + '</span>', true);
     } else {
       rows += row('Guests', esc(o.party));
-      rows += row('Date', esc(o.date));
-      rows += row('Time', esc(o.time));
+      rows += row('Date', esc(fdate(o.date)));
+      rows += row('Time', esc(ftime(o.time)));
       rows += row('Status', '<span id="lastStatus">' + st(o.status) + '</span>', true);
     }
     var label = KIND === 'order' ? 'Track your order' : 'Track your booking';
