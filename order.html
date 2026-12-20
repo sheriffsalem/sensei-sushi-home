@@ -183,7 +183,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .mode .segbtn{font:inherit;font-size:.95rem;font-weight:700;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:.72rem .5rem;cursor:pointer;transition:background .15s,color .15s}
 .mode .segbtn.on{background:var(--red);color:#fff}
 .mode .segbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.mode .mnote{margin:.55rem 0 0;font-size:.78rem;line-height:1.55;color:var(--muted)}
+.mode .mnote{margin:.55rem 0 0;font-size:.8rem;line-height:1.55;color:var(--muted);text-transform:none;letter-spacing:normal;font-weight:500}
 
 /* ---------- booking ---------- */
 .book{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.05rem 1.15rem;margin-top:1rem}
@@ -502,7 +502,7 @@ body.has-cart{padding-bottom:86px}
               <button type="button" class="segbtn" data-mode="pickup" role="radio" aria-checked="false">Pickup</button>
             </div>
             <input type="hidden" name="mode" value="delivery">
-            <p class="mnote" id="modeNote">We bring the order to your address. The delivery fee depends on your area and is confirmed with you.</p>
+            <p class="mnote" id="modeNote">We bring it to your address. The delivery fee depends on your area and is confirmed with you.</p>
           </div>
           <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
           <label class="full">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></label>
@@ -654,8 +654,8 @@ body.has-cart{padding-bottom:86px}
     if (pick) oform.elements.address.removeAttribute('required');
     else oform.elements.address.setAttribute('required', '');
     modeNote.textContent = pick
-      ? 'You pick the order up from the restaurant. Nothing is delivered to your address.'
-      : 'We bring the order to your address. The delivery fee depends on your area and is confirmed with you.';
+      ? 'You pick it up from the restaurant. Nothing is delivered to your address.'
+      : 'We bring it to your address. The delivery fee depends on your area and is confirmed with you.';
   }
   oform.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.segbtn') : null;
