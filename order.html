@@ -502,7 +502,7 @@ body.has-cart{padding-bottom:86px}
               <button type="button" class="segbtn" data-mode="pickup" role="radio" aria-checked="false">Pickup</button>
             </div>
             <input type="hidden" name="mode" value="delivery">
-            <p class="mnote" id="modeNote">We bring it to your address. The delivery fee depends on your area and is confirmed with you.</p>
+            <p class="mnote" id="modeNote">We bring it to your address. The delivery fee is set by the delivery rep and paid with the delivery.</p>
           </div>
           <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
           <label class="full">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></label>
@@ -655,7 +655,7 @@ body.has-cart{padding-bottom:86px}
     else oform.elements.address.setAttribute('required', '');
     modeNote.textContent = pick
       ? 'You pick it up from the restaurant. Nothing is delivered to your address.'
-      : 'We bring it to your address. The delivery fee depends on your area and is confirmed with you.';
+      : 'We bring it to your address. The delivery fee is set by the delivery rep and paid with the delivery.';
   }
   oform.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.segbtn') : null;
