@@ -81,6 +81,7 @@
       done = true;
       sending = false;
       show('This is taking longer than usual. If no confirmation appears, <a href="https://wa.me/' + WA + '" style="color:#fff">send your order on WhatsApp</a>.');
+      if (btn) { btn.disabled = false; btn.textContent = 'Send order'; }
     }, 20000);
 
     fetch(API + '/api/order', {
