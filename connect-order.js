@@ -60,28 +60,28 @@
 
 
   var MSG = {
-    name: 'اكتب الاسم الأول.',
-    phone: 'رقم الموبايل مش صح. اكتبه زي 01012345678.',
-    address: 'اكتب العنوان بالتفصيل عشان التوصيل يوصلك.',
-    items: 'اختار صنف واحد على الأقل.',
-    item: 'في صنف مش متاح دلوقتي. اعمل تحديث للصفحة وجرب تاني.',
-    variant: 'في حجم مش متاح دلوقتي. اعمل تحديث للصفحة وجرب تاني.',
-    date: 'اختار تاريخ صحيح.',
-    past: 'التاريخ اللي اخترته فات. اختار تاريخ من النهاردة ورايح.',
-    time: 'الوقت مش صح. اختار وقت بين ١٢ الظهر و١٢ بالليل.',
-    party: 'عدد الأفراد مش صح. من ١ لـ٤٠ فرد.',
-    rate: 'وصلتنا طلبات كتير من الرقم ده. استنى ١٠ دقايق وجرب تاني.',
-    timeout: 'النت عندك بطيء والطلب ماتسجلش.',
-    network: 'مش قادرين نوصل للسيرفر دلوقتي.'
+    name: 'Please enter your name.',
+    phone: 'That mobile number does not look right. Use 11 digits, e.g. 01012345678.',
+    address: 'Please write your full address so the delivery reaches you.',
+    items: 'Pick at least one item.',
+    item: 'One of the items is not available right now. Refresh the page and try again.',
+    variant: 'One of the sizes is not available right now. Refresh the page and try again.',
+    date: 'Please pick a valid date.',
+    past: 'That date has already passed. Pick today or a later date.',
+    time: 'That time is not valid. Pick a time between 12:00 and 23:59.',
+    party: 'That party size is not valid. From 1 to 40 guests.',
+    rate: 'We received too many requests from this number. Wait 10 minutes and try again.',
+    timeout: 'The connection is slow and your request was not sent.',
+    network: 'We could not reach the server just now.'
   };
   function fail(r) {
     var code = (r && r.error) || 'network';
-    var msg = MSG[code] || 'مش قادرين نسجل الطلب دلوقتي.';
-    var head = (code === 'network' || code === 'timeout') ? 'الطلب ماتسجلش' : 'محتاجين نصحح حاجة';
+    var msg = MSG[code] || 'We could not save your request just now.';
+    var head = (code === 'network' || code === 'timeout') ? 'Your request was not sent' : 'Please check the form';
     show('<div style="font-weight:800;color:#ff9d9d;margin-bottom:6px">' + head + '</div>' +
       '<div>' + msg + '</div>' +
-      '<div style="margin-top:12px;font-size:.85rem;color:#9c9a96">لو المشكلة كررت، أو مش عارف تظبطها، ابعتلنا على واتساب:</div>' +
-      '<a href="https://wa.me/' + WA + '" style="display:inline-block;margin-top:8px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px">كلّمنا على واتساب</a>');
+      '<div style="margin-top:12px;font-size:.85rem;color:#9c9a96">If it keeps happening, or you cannot fix it, message us on WhatsApp:</div>' +
+      '<a href="https://wa.me/' + WA + '" style="display:inline-block;margin-top:8px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px">Call us on WhatsApp</a>');
   }
 
   document.addEventListener('submit', function (e) {
@@ -125,11 +125,11 @@
       done = true;
       clearTimeout(timer);
             if (r && r.ok && r.duplicate) {
-        var dlink = r.track ? ('<a href="' + r.track + '" style="display:block;text-align:center;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;padding:14px;border-radius:12px;margin-top:14px">تابع طلبك</a>') : '';
-        show('<div style="font-size:1.02rem;font-weight:800;margin-bottom:8px">طلبك مسجل بالفعل</div>' +
-          '<div>وصلنا نفس الطلب منك قبل كده، فمش مسجلينه مرتين. رقم الطلب <b>#' + r.code + '</b> والإجمالي <b>' + r.total + ' جنيه</b>.</div>' + dlink +
-          '<div style="margin-top:10px;font-size:.85rem;color:#9c9a96">مش محتاج تعمل حاجة تانية، إحنا بنجهزه.</div>');
-        if (btn) { btn.disabled = false; btn.textContent = 'تم الإرسال'; }
+        var dlink = r.track ? ('<a href="' + r.track + '" style="display:block;text-align:center;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;padding:14px;border-radius:12px;margin-top:14px">Track your order</a>') : '';
+        show('<div style="font-size:1.02rem;font-weight:800;margin-bottom:8px">Order already received</div>' +
+          '<div>We already have this order from you, so it was not placed twice. Order number <b>#' + r.code + '</b>, total <b>' + r.total + ' LE</b>.</div>' + dlink +
+          '<div style="margin-top:10px;font-size:.85rem;color:#9c9a96">Nothing else to do, we are preparing it.</div>');
+        if (btn) { btn.disabled = false; btn.textContent = 'Sent'; }
       } else if (r && r.ok) {
         var pick = (r.mode === 'pickup') || isPickup();
         var row = function (k, v, last) {
