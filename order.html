@@ -176,6 +176,15 @@ main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .sauces-note b{color:var(--white);font-weight:700}
 
 
+/* ---------- delivery or pickup ---------- */
+.mode{display:block}
+.mode .mlab{display:block;font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+.mode .seg{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#0e0e10;border:1px solid var(--line-2);border-radius:12px;padding:.3rem}
+.mode .segbtn{font:inherit;font-size:.95rem;font-weight:700;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:.72rem .5rem;cursor:pointer;transition:background .15s,color .15s}
+.mode .segbtn.on{background:var(--red);color:#fff}
+.mode .segbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mode .mnote{margin:.55rem 0 0;font-size:.78rem;line-height:1.55;color:var(--muted)}
+
 /* ---------- booking ---------- */
 .book{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.05rem 1.15rem;margin-top:1rem}
 @media(min-width:720px){.book{padding:1.6rem 1.7rem 1.5rem}}
@@ -482,13 +491,22 @@ body.has-cart{padding-bottom:86px}
 
   <section class="sec reveal" id="details">
     <div class="sec-head"><span class="script">Send</span><h2>Your details</h2></div>
-    <p class="lede">We reply on WhatsApp to confirm the order and the total.</p>
+    <p class="lede">Delivery to your door, or pick it up from the restaurant.</p>
     <div class="book">
       <form id="orderform" novalidate>
         <div class="grid">
+          <div class="full mode">
+            <span class="mlab">How do you want your order?</span>
+            <div class="seg" role="radiogroup" aria-label="Delivery or pickup">
+              <button type="button" class="segbtn on" data-mode="delivery" role="radio" aria-checked="true">Delivery</button>
+              <button type="button" class="segbtn" data-mode="pickup" role="radio" aria-checked="false">Pickup</button>
+            </div>
+            <input type="hidden" name="mode" value="delivery">
+            <p class="mnote" id="modeNote">We bring the order to your address. The delivery fee depends on your area and is confirmed with you.</p>
+          </div>
           <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
           <label class="full">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></label>
-          <label class="full">Address<textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, floor, area" required></textarea></label>
+          <label class="full" id="addrField">Address<textarea name="address" rows="2" autocomplete="street-address" placeholder="Street, building, floor, area" required></textarea></label>
           <label class="full">Note (optional)<textarea name="note" placeholder="Anything we should know"></textarea></label>
         </div>
         <div class="order-foot">
@@ -620,6 +638,32 @@ body.has-cart{padding-bottom:86px}
   render();
 
   var oform = document.getElementById('orderform');
+  var modeIn = oform.elements.mode;
+  var addrField = document.getElementById('addrField');
+  var modeNote = document.getElementById('modeNote');
+  function setMode(m){
+    modeIn.value = m;
+    var btns = oform.querySelectorAll('.segbtn');
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-mode') === m;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    var pick = (m === 'pickup');
+    addrField.style.display = pick ? 'none' : '';
+    if (pick) oform.elements.address.removeAttribute('required');
+    else oform.elements.address.setAttribute('required', '');
+    modeNote.textContent = pick
+      ? 'You pick the order up from the restaurant. Nothing is delivered to your address.'
+      : 'We bring the order to your address. The delivery fee depends on your area and is confirmed with you.';
+  }
+  oform.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.segbtn') : null;
+    if (!b) return;
+    e.preventDefault();
+    setMode(b.getAttribute('data-mode'));
+  });
+  setMode('delivery');
   oform.addEventListener('submit', function(e){
     e.preventDefault();
     var picked = [];
@@ -632,6 +676,7 @@ body.has-cart{padding-bottom:86px}
     var name  = oform.elements.name.value.trim();
     var phone = oform.elements.phone.value.trim();
     var addr  = oform.elements.address.value.replace(/\s*\n\s*/g, ', ').trim();
+    var mode  = modeIn.value === 'pickup' ? 'Pickup' : 'Delivery';
     var note  = oform.elements.note.value.trim();
     var total = 0;
     var lines = picked.map(function(p){
@@ -646,7 +691,8 @@ body.has-cart{padding-bottom:86px}
     var msg = 'Takeaway order - Sensei Sushi\n'
       + 'Name: ' + name + '\n'
       + 'Phone: ' + phone + '\n'
-      + 'Address: ' + addr + '\n'
+      + 'Delivery or pickup: ' + mode + '\n'
+      + (mode === 'Pickup' ? '' : ('Address: ' + addr + '\n'))
       + 'Order:\n' + lines.join('\n') + '\n'
       + 'Total: ' + fmt(total) + ' LE\n'
       + (note ? ('Note: ' + note + '\n') : '')
@@ -658,6 +704,6 @@ body.has-cart{padding-bottom:86px}
 })();
 </script>
 
-<script src="connect-order.js?v=5" defer></script>
+<script src="connect-order.js?v=6" defer></script>
 </body>
 </html>

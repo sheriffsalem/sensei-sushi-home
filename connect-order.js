@@ -32,12 +32,17 @@
     return items;
   }
 
+  function isPickup() {
+    return !!(form.elements.mode && form.elements.mode.value === 'pickup');
+  }
+
   function fallbackWhatsApp() {
     var name = form.elements.name.value.trim();
     var phone = form.elements.phone.value.trim();
     var addr = form.elements.address.value.replace(/\s*\n\s*/g, ', ').trim();
     var note = form.elements.note.value.trim();
-    var msg = 'Takeaway order - Sensei Sushi\nName: ' + name + '\nPhone: ' + phone + '\nAddress: ' + addr + '\n' + (note ? ('Note: ' + note + '\n') : '') + '\nSent from the order page.';
+    var pick = isPickup();
+    var msg = 'Takeaway order - Sensei Sushi\nName: ' + name + '\nPhone: ' + phone + '\nDelivery or pickup: ' + (pick ? 'Pickup' : 'Delivery') + '\n' + (pick ? '' : ('Address: ' + addr + '\n')) + (note ? ('Note: ' + note + '\n') : '') + '\nSent from the order page.';
     window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   }
 
@@ -66,8 +71,9 @@
     var payload = {
       name: form.elements.name.value.trim(),
       phone: form.elements.phone.value.trim(),
-      address: form.elements.address.value,
+      address: isPickup() ? '' : form.elements.address.value,
       note: form.elements.note.value.trim(),
+      mode: isPickup() ? 'pickup' : 'delivery',
       items: items
     };
 
@@ -93,12 +99,19 @@
       done = true;
       clearTimeout(timer);
       if (r && r.ok) {
+        var pick = (r.mode === 'pickup') || isPickup();
+        var row = function (k, v, last) {
+          return '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0' + (last ? '' : ';border-bottom:1px dotted #2a2a2e') + '"><span style="color:#9c9a96">' + k + '</span><b>' + v + '</b></div>';
+        };
         var link = r.track ? ('<a href="' + r.track + '" style="display:block;text-align:center;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;padding:14px;border-radius:12px;margin-top:14px">Track your order</a>') : '';
+        var feeNote = pick ? '' : '<div style="margin-top:9px;padding-top:9px;border-top:1px dotted #2a2a2e;font-size:.86rem;color:#9c9a96">Delivery fee is confirmed based on your area. It is not included in the total above.</div>';
         show('<div style="font-size:1.02rem;font-weight:800;margin-bottom:8px">Order received</div>' +
-          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #2a2a2e"><span style="color:#9c9a96">Order number</span><b>#' + r.code + '</b></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #2a2a2e"><span style="color:#9c9a96">Total</span><b>' + r.total + ' LE</b></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0"><span style="color:#9c9a96">Status</span><b style="color:#1f9d55">Confirmed</b></div>' +
-          '<p style="margin:12px 0 0">Your order is confirmed and we are preparing it now. Nothing else you need to do.</p>' + link +
+          row('Order number', '#' + r.code) +
+          row('Order type', pick ? 'Pickup' : 'Delivery') +
+          row(pick ? 'Total' : 'Items total', r.total + ' LE') +
+          row('Status', '<span style="color:#1f9d55">Confirmed</span>', true) +
+          feeNote +
+          '<p style="margin:12px 0 0">' + (pick ? 'Your order is confirmed and we are preparing it now. You pick it up at the restaurant, nothing is delivered to your address.' : 'Your order is confirmed and we are preparing it now. Nothing else you need to do.') + '</p>' + link +
           '<div style="margin-top:10px;font-size:.85rem;color:#9c9a96">That link opens your order status page. Keep it and come back any time to see where your order is.</div>');
         if (btn) { btn.disabled = false; btn.textContent = 'Order sent'; }
       } else {
