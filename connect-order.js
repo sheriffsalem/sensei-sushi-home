@@ -161,3 +161,84 @@
   }, true);
 })();
 
+/* Keep the last order visible after a refresh (localStorage) */
+(function () {
+  var API = 'https://sensei-sushi-api.sherifebrahim662.workers.dev';
+  var KIND = 'order';
+  var FORM = 'orderform';
+  var KEY = 'sensei_last_' + KIND + '_v1';
+  var STATUS = { new: 'Received', confirmed: 'Confirmed', out: 'Out for delivery', done: 'Delivered', cancelled: 'Cancelled' };
+  var form = document.getElementById(FORM);
+  if (!form || !window.localStorage) return;
+
+  function read() { try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function st(s) { return STATUS[s] || 'Received'; }
+  function tk(url) { var m = String(url || '').match(/\/t\/([^\/?#]+)/); return m ? m[1] : ''; }
+  function when(iso) {
+    try { return new Date(iso || Date.now()).toLocaleString('en-GB', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return ''; }
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function render(o) {
+    if (!o || !o.code) return;
+    var box = document.getElementById('lastCard');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'lastCard';
+      box.style.cssText = 'margin:0 0 16px;padding:14px;border-radius:12px;border:1px solid #2a2a2e;background:#141416;color:#f4f2ee;font-size:.95rem;line-height:1.6';
+      form.parentNode.insertBefore(box, form);
+    }
+    function row(k, v, last) {
+      return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0' + (last ? '' : ';border-bottom:1px dotted #2a2a2e') + '"><span style="color:#9c9a96">' + k + '</span><b>' + v + '</b></div>';
+    }
+    var rows = '';
+    if (KIND === 'order') {
+      rows += row('Total', esc(o.total) + ' LE');
+      rows += row('Status', '<span id="lastStatus">' + st(o.status) + '</span>', true);
+    } else {
+      rows += row('Guests', esc(o.party));
+      rows += row('Date', esc(o.date));
+      rows += row('Time', esc(o.time));
+      rows += row('Status', '<span id="lastStatus">' + st(o.status) + '</span>', true);
+    }
+    var label = KIND === 'order' ? 'Track your order' : 'Track your booking';
+    var title = KIND === 'order' ? 'Your last order #' : 'Your last booking #';
+    var btn = o.track ? ('<a href="' + esc(o.track) + '" style="display:block;text-align:center;background:#da0f10;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;padding:13px;border-radius:12px;margin-top:12px">' + label + '</a>') : '';
+    box.innerHTML = '<div style="font-weight:800;font-size:1.02rem;margin-bottom:6px">' + title + esc(o.code) + '</div>' + rows + btn +
+      '<div style="margin-top:8px;font-size:.82rem;color:#9c9a96">Placed ' + when(o.at) + '. This stays here until you ' + (KIND === 'order' ? 'place a new order' : 'book another table') + '.</div>';
+    var t = tk(o.track);
+    if (t) {
+      fetch(API + '/api/track?t=' + encodeURIComponent(t), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.ok) return;
+        var s = document.getElementById('lastStatus');
+        if (s) s.textContent = st(d.status);
+        if (o.status !== d.status) { o.status = d.status; save(o); }
+      }).catch(function () {});
+    }
+  }
+
+  render(read());
+
+  var of = window.fetch;
+  window.fetch = function (u, opt) {
+    var p = of.apply(this, arguments);
+    try {
+      if (String(u).indexOf('/api/' + KIND) >= 0) {
+        p.then(function (r) {
+          r.clone().json().then(function (d) {
+            if (!d || !d.ok || !d.code) return;
+            var body = {}; try { body = JSON.parse((opt && opt.body) || '{}'); } catch (e) {}
+            var rec = { code: d.code, track: d.track || '', status: d.status || 'confirmed', at: new Date().toISOString() };
+            if (KIND === 'order') { rec.total = d.total; rec.mode = d.mode || body.mode || 'delivery'; }
+            else { rec.party = body.party; rec.date = body.date; rec.time = body.time; }
+            save(rec);
+            if (document.getElementById('lastCard')) render(rec);
+          }).catch(function () {});
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    return p;
+  };
+})();
