@@ -92,7 +92,7 @@
 
     if (!form.reportValidity()) return;
     var items = collect();
-    if (!items.length) return;
+    if (!items.length) { fail({error:'items'}); return; }
 
     var payload = {
       name: form.elements.name.value.trim(),
