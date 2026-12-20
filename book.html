@@ -376,6 +376,7 @@ body.has-cart{padding-bottom:86px}
       <form id="bookform" novalidate>
         <div class="grid">
           <label class="full">Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+          <label class="full">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></label>
           <label>Party size
             <select name="party">
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
@@ -386,8 +387,8 @@ body.has-cart{padding-bottom:86px}
           <label class="full">Time<input name="time" type="time" required></label>
           <label class="full">Note (optional)<textarea name="note" placeholder="Anything we should know"></textarea></label>
         </div>
-        <button class="send" type="submit">Request a table on WhatsApp</button>
-        <p class="hint">This opens WhatsApp with your details already written, so you only press send. No WhatsApp on this device? Message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
+        <button class="send" type="submit">Request a table</button>
+        <p class="hint">We send your request straight to the restaurant and call you to confirm. No WhatsApp on this device? Message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
         <p class="sent" id="bookHint">WhatsApp should be opening. If nothing happened, message us on <a href="tel:+201094996401">+20 109 499 6401</a>.</p>
       </form>
     </div>
@@ -472,5 +473,6 @@ body.has-cart{padding-bottom:86px}
 })();
 </script>
 
+<script src="connect-book.js" defer></script>
 </body>
 </html>

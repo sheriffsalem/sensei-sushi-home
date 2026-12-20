@@ -1,0 +1,108 @@
+/* Sensei Sushi - sends takeaway orders to the admin dashboard */
+(function () {
+  var API = 'https://sensei-sushi-api.sherifebrahim662.workers.dev';
+  var WA = '201094996401';
+  var form = document.getElementById('orderform');
+  if (!form) return;
+  var sending = false;
+
+  function collect() {
+    var items = [];
+    var rows = document.querySelectorAll('.pick');
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var id = row.getAttribute('data-id');
+      var sizes = row.querySelectorAll('.psizes .sz');
+      if (sizes.length) {
+        for (var j = 0; j < sizes.length; j++) {
+          var b = sizes[j];
+          var v = parseInt(b.getAttribute('data-v'), 10) || 0;
+          var qc = b.querySelector('.qc');
+          var n = parseInt((qc ? qc.textContent : '').replace(/[^0-9]/g, ''), 10) || 0;
+          if (n > 0) items.push({ id: id, v: v, qty: n });
+        }
+      } else {
+        var qn = row.querySelector('.qn');
+        var k = parseInt(qn ? qn.textContent : '0', 10) || 0;
+        if (k > 0) items.push({ id: id, v: 0, qty: k });
+      }
+    }
+    return items;
+  }
+
+  function fallbackWhatsApp() {
+    var name = form.elements.name.value.trim();
+    var phone = form.elements.phone.value.trim();
+    var addr = form.elements.address.value.replace(/\s*\n\s*/g, ', ').trim();
+    var note = form.elements.note.value.trim();
+    var msg = 'Takeaway order - Sensei Sushi\nName: ' + name + '\nPhone: ' + phone + '\nAddress: ' + addr + '\n' + (note ? ('Note: ' + note + '\n') : '') + '\nSent from the order page.';
+    window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  }
+
+  function show(html) {
+    var box = document.getElementById('sentBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'sentBox';
+      box.style.cssText = 'margin-top:12px;padding:14px;border-radius:12px;border:1px solid #2a2a2e;background:#141416;color:#f4f2ee;font-size:.95rem;line-height:1.6';
+      form.appendChild(box);
+    }
+    box.innerHTML = html;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.addEventListener('submit', function (e) {
+    if (e.target !== form) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (sending) return;
+
+    if (!form.reportValidity()) return;
+    var items = collect();
+    if (!items.length) return;
+
+    var payload = {
+      name: form.elements.name.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      address: form.elements.address.value,
+      note: form.elements.note.value.trim(),
+      items: items
+    };
+
+    sending = true;
+    var btn = form.querySelector('button[type=submit], .send');
+    if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
+
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      sending = false;
+      show('الاتصال بطيء. لو مظهرش تأكيد، ابعت الطلب على واتساب من الزرار اللي تحت.');
+    }, 12000);
+
+    fetch(API + '/api/order', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (r && r.ok) {
+        show('تم استلام طلبك <b>#' + r.code + '</b><br>الإجمالي: <b>' + r.total + ' LE</b><br>هنكلمك على الرقم ده لتأكيد الطلب.');
+        form.reset && form.reset();
+      } else {
+        sending = false;
+        if (btn) { btn.disabled = false; btn.textContent = 'Send order'; }
+        fallbackWhatsApp();
+      }
+    }).catch(function () {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      sending = false;
+      fallbackWhatsApp();
+    });
+  }, true);
+})();
